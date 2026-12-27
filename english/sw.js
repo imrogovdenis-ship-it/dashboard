@@ -1,6 +1,6 @@
 // Offline shell for the English app (denrogov.com/english)
-const CACHE = 'english-v2';
-const SHELL = ['./', './index.html', './manifest.json', './supabase-2.45.4.js', './i18n.js?v=1.4.0', './icon-192.png', './icon-512.png', './icon-maskable.png', './apple-touch-icon.png'];
+const CACHE = 'english-v3';
+const SHELL = ['./', './index.html', './manifest.json', './supabase-2.45.4.js', './i18n.js?v=1.5.0', './icon-192.png', './icon-512.png', './icon-maskable.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
