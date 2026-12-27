@@ -1,13 +1,13 @@
 {
-  "name": "English · личный тренажер",
+  "name": "English · personal trainer",
   "short_name": "English",
-  "description": "Слова и ошибки с уроков, интервальное повторение и календарь занятий",
+  "description": "Words and mistakes from lessons, spaced review, news reading and a study calendar",
   "id": "./",
   "start_url": "./#today",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "lang": "ru",
+  "lang": "en",
   "background_color": "#F3F4F7",
   "theme_color": "#17213A",
   "icons": [
@@ -16,7 +16,8 @@
     { "src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "Повторять", "url": "./#review" },
-    { "name": "Добавить слово", "url": "./#add" }
+    { "name": "Review", "url": "./#review" },
+    { "name": "Reading", "url": "./#read" },
+    { "name": "Add a word", "url": "./#add" }
   ]
 }

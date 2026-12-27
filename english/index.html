@@ -60,7 +60,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
 /* Bottom nav */
 nav.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-nav.tabbar .in{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);height:var(--nav-h)}
+nav.tabbar .in{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);height:var(--nav-h)}
 nav.tabbar a{position:relative;display:grid;place-items:center;align-content:center;gap:2px;text-decoration:none;color:var(--muted);font-size:11px;font-weight:600}
 nav.tabbar a svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav.tabbar a.on{color:var(--ink)}
@@ -162,7 +162,7 @@ label.lbl{display:block;font-size:13px;color:var(--muted);margin:0 0 6px}
 .build{min-height:56px;border:1.5px dashed var(--line);border-radius:12px;padding:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:12px}
 .build.ok{border-style:solid;border-color:var(--ok);background:var(--ok-soft)}
 .build.bad{border-style:solid;border-color:var(--pen);background:var(--bad-soft)}
-.build:empty::before{content:"Нажимайте на слова ниже";color:var(--muted);font-size:14px}
+.build:empty::before{content:attr(data-ph);color:var(--muted);font-size:14px}
 .pool{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 .tile{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:7px 12px;font-size:17px;font-weight:600;box-shadow:0 1px 0 var(--line)}
 .tile.used{visibility:hidden}
@@ -266,6 +266,18 @@ label.lbl{display:block;font-size:13px;color:var(--muted);margin:0 0 6px}
 .tline b{font-weight:700;color:var(--muted);margin-right:6px}
 @media (min-width:600px){.stats4{grid-template-columns:repeat(4,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* reading */
+.stack p a{color:var(--accent)}
+.art{font-size:18px;line-height:1.7}.art p{margin:0 0 14px}.art p:last-child{margin:0}
+.w{cursor:pointer;border-radius:4px;padding:2px 0;-webkit-tap-highlight-color:transparent}
+.w.known{text-decoration:underline dotted var(--accent);text-underline-offset:4px}
+.w:active,.w.on{background:var(--marker);color:#17213A}
+.arth{margin-top:6px;font-size:22px;line-height:1.3}
+a.item.news{text-decoration:none;color:inherit}
+.xemo{font-size:34px;line-height:1}.xmean{font-size:18px;font-weight:600;line-height:1.45}
+.xana{background:var(--accent-soft);border-radius:12px;padding:12px 14px;font-size:17px;line-height:1.5}
+.sheet .lbl2{font-size:13px;color:var(--muted);margin-bottom:4px}
+.skel{height:16px;border-radius:8px;background:var(--line);animation:skel 1.2s ease-in-out infinite alternate}@keyframes skel{to{opacity:.4}}
 </style>
 </head>
 <body>
@@ -274,24 +286,51 @@ label.lbl{display:block;font-size:13px;color:var(--muted);margin:0 0 6px}
 </div>
 <nav class="tabbar hidden" id="tabbar" aria-label="Разделы">
   <div class="in">
-    <a href="#today" data-v="today"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Сегодня</a>
-    <a href="#review" data-v="review"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg><span class="badge hidden" id="dueBadge"></span>Повторять</a>
-    <a href="#lessons" data-v="lessons"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7M8 11h5"/></svg>Уроки</a>
-    <a href="#words" data-v="words"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Слова</a>
-    <a href="#calendar" data-v="calendar"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Календарь</a>
+    <a href="#today" data-v="today"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span data-i18n="Сегодня">Сегодня</span></a>
+    <a href="#review" data-v="review"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg><span class="badge hidden" id="dueBadge"></span><span data-i18n="Повторять">Повторять</span></a>
+    <a href="#lessons" data-v="lessons"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7M8 11h5"/></svg><span data-i18n="Уроки">Уроки</span></a>
+    <a href="#read" data-v="read"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.500-5-2-9-2v14c4 0 7 .5 9 2 2-1.500 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14"/></svg><span data-i18n="Чтение">Чтение</span></a>
+    <a href="#words" data-v="words"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span data-i18n="Слова">Слова</span></a>
+    <a href="#calendar" data-v="calendar"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-i18n="Календарь">Календарь</span></a>
   </div>
 </nav>
 <div id="sheetRoot"></div>
 
 <script src="supabase-2.45.4.js"></script>
+<script src="i18n.js?v=1.4.0"></script>
 <script>
 "use strict";
 /* ================= CONFIG ================= */
 const SB_URL = "https://oxsmllzxalxriiwgwpna.supabase.co";
 const SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im94c21sbHp4YWx4cmlpd2d3cG5hIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2MjkxMTAsImV4cCI6MjEwMzIwNTExMH0.zvrvQQlcsr7z32GJU_fO_xpysJ15J5frtXCPHkfli6Y";
 const TZ = (Intl.DateTimeFormat().resolvedOptions().timeZone) || "America/Argentina/Buenos_Aires";
-const VERSION = "1.3.0";
+const VERSION = "1.4.0";
 const sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "en-auth" } });
+
+/* ================= LANGUAGE =================
+   Russian text in the code is the key; i18n.js holds the other languages. A missing key falls back to Russian. */
+const LANG_KEY = "enapp.lang"; // outside "en." so it survives sign-out
+let LANG = (() => {
+  let l = null; try { l = localStorage.getItem(LANG_KEY); } catch (e) {}
+  if (!LANGS[l]) l = (navigator.languages || [navigator.language]).map(x => String(x).slice(0, 2).toLowerCase()).find(x => LANGS[x]);
+  return l || "en";
+})();
+function tr(key, ...args) {
+  const s = (I18N[LANG] && I18N[LANG][key]) || key;
+  return args.length ? s.replace(/\{(\d)\}/g, (_, i) => args[i]) : s;
+}
+function plural(n, one, few, many) {
+  const forms = (LANG !== "ru" && I18N[LANG] && I18N[LANG][`${one}|${few}|${many}`] || `${one}|${few}|${many}`).split("|");
+  const c = new Intl.PluralRules(LANG).select(Math.abs(n));
+  return LANG === "ru" ? forms[{ one: 0, few: 1 }[c] ?? 2] : c === "one" ? forms[0] : forms[forms.length - 1];
+}
+function applyLang() {
+  document.documentElement.lang = LANGS[LANG].loc; document.title = "English · " + tr("личный тренажер");
+  document.querySelectorAll("[data-i18n]").forEach(e => e.textContent = tr(e.dataset.i18n));
+  $("#tabbar").setAttribute("aria-label", tr("Разделы"));
+}
+function setLang(l) { if (!LANGS[l]) return; LANG = l; try { localStorage.setItem(LANG_KEY, l); } catch (e) {} applyLang(); if (USER) render(); else renderAuth(); }
+const langSelect = id => `<select id="${id}" aria-label="Language" onchange="setLang(this.value)">${Object.entries(LANGS).map(([k, v]) => `<option value="${k}" ${k === LANG ? "selected" : ""}>${v.name}</option>`).join("")}</select>`;
 
 /* ================= HELPERS ================= */
 const $ = s => document.querySelector(s);
@@ -304,11 +343,10 @@ const dayKey = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate
 const startOfDay = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
 const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
 const endOfToday = () => addDays(startOfDay(new Date()), 1);
-const MONTHS = ["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"];
-const MONTHS_GEN = ["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
-const WD = ["Пн","Вт","Ср","Чт","Пт","Сб","Вс"];
-const fmtDate = d => `${d.getDate()} ${MONTHS_GEN[d.getMonth()]}`;
-function plural(n, one, few, many) { const a = Math.abs(n) % 100, b = a % 10; if (a > 10 && a < 20) return many; if (b > 1 && b < 5) return few; if (b === 1) return one; return many; }
+const fmtDate = d => new Intl.DateTimeFormat(LANGS[LANG].loc, { day: "numeric", month: "long" }).format(d);
+const cap = x => x[0].toUpperCase() + x.slice(1);
+const fmtMonth = d => cap(new Intl.DateTimeFormat(LANGS[LANG].loc, { month: "long", year: "numeric" }).format(d).replace(/\s*г\.?$/, ""));
+const wd = i => cap(new Intl.DateTimeFormat(LANGS[LANG].loc, { weekday: LANG === "zh" ? "narrow" : "short" }).format(new Date(2024, 0, 1 + i)).replace(".", "").slice(0, 3)); // 1 Jan 2024 is a Monday
 function toast(msg, ms = 2600) { const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), ms); }
 function speak(text) { try { const u = new SpeechSynthesisUtterance(strip(text).replace(/–/g, ",")); u.lang = "en-US"; u.rate = SET.rate; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} }
 function norm(s) {
@@ -328,12 +366,12 @@ const unitFromNote = n => { const m = String(n || "").match(/\(Murphy, ([^)]+)\)
 function analysisHTML(an, said, correct, unit) {
   if (!an) return "";
   return `<div class="an">
-    ${said ? `<div><div class="lbl2">Как было сказано</div><div class="said-x">${esc(said)}</div></div>` : ""}
-    ${correct ? `<div><div class="lbl2">Как правильно</div><div class="okline">${hl(correct)}</div></div>` : ""}
-    ${(an.parts || []).length ? `<div><div class="lbl2">Что не так</div><ol>${an.parts.map(x => `<li><div class="chg"><s>${esc(x.was)}</s> → <b>${esc(x.now)}</b></div><div>${esc(x.why)}</div></li>`).join("")}</ol></div>` : ""}
-    ${(an.formula || []).length ? `<div><div class="lbl2">Формула</div>${formulaHTML(an.formula)}</div>` : ""}
-    ${an.when ? `<div style="font-size:14px"><span class="muted">Когда так говорят:</span> ${esc(an.when)}</div>` : ""}
-    ${(an.examples || []).length ? `<div><div class="lbl2">Еще примеры</div><ul class="exs">${an.examples.map(e => `<li><button data-say="${esc(e)}" aria-label="Послушать пример">▶</button><span>${esc(e)}</span></li>`).join("")}</ul></div>` : ""}
+    ${said ? `<div><div class="lbl2">${tr("Как было сказано")}</div><div class="said-x">${esc(said)}</div></div>` : ""}
+    ${correct ? `<div><div class="lbl2">${tr("Как правильно")}</div><div class="okline">${hl(correct)}</div></div>` : ""}
+    ${(an.parts || []).length ? `<div><div class="lbl2">${tr("Что не так")}</div><ol>${an.parts.map(x => `<li><div class="chg"><s>${esc(x.was)}</s> → <b>${esc(x.now)}</b></div><div>${esc(x.why)}</div></li>`).join("")}</ol></div>` : ""}
+    ${(an.formula || []).length ? `<div><div class="lbl2">${tr("Формула")}</div>${formulaHTML(an.formula)}</div>` : ""}
+    ${an.when ? `<div style="font-size:14px"><span class="muted">${tr("Когда так говорят:")}</span> ${esc(an.when)}</div>` : ""}
+    ${(an.examples || []).length ? `<div><div class="lbl2">${tr("Еще примеры")}</div><ul class="exs">${an.examples.map(e => `<li><button data-say="${esc(e)}" aria-label="${tr("Послушать пример")}">▶</button><span>${esc(e)}</span></li>`).join("")}</ul></div>` : ""}
     ${unit ? `<div><span class="chip">Murphy · ${esc(unit)}</span></div>` : ""}
   </div>`;
 }
@@ -347,10 +385,10 @@ const LS = {
 };
 const DB = {
   cards: LS.get("cards", []), lessons: LS.get("lessons", []), stats: LS.get("stats", []),
-  attempts: LS.get("attempts", []), calls: LS.get("calls", []), outbox: LS.get("outbox", []), syncedAt: LS.get("syncedAt", null)
+  attempts: LS.get("attempts", []), calls: LS.get("calls", []), articles: LS.get("articles", []), outbox: LS.get("outbox", []), syncedAt: LS.get("syncedAt", null)
 };
-const SET = Object.assign({ newPerDay: 10, goal: 20, dir: "en-ru", rate: 0.9 }, LS.get("settings", {}));
-function persist(...keys) { (keys.length ? keys : ["cards", "lessons", "stats", "attempts", "calls", "outbox", "syncedAt"]).forEach(k => LS.set(k, DB[k])); }
+const SET = Object.assign({ newPerDay: 10, goal: 20, dir: "en-ru", rate: 0.9, level: "A2", explainRu: false }, LS.get("settings", {}));
+function persist(...keys) { (keys.length ? keys : ["cards", "lessons", "stats", "attempts", "calls", "articles", "outbox", "syncedAt"]).forEach(k => LS.set(k, DB[k])); }
 function saveSettings() { LS.set("settings", SET); }
 
 /* ================= SCHEDULER (SM-2, как в Anki) ================= */
@@ -384,12 +422,12 @@ function schedule(c, r, now = new Date()) {
 }
 function fmtIv(dueIso, now = new Date()) {
   const ms = new Date(dueIso) - now;
-  if (ms < 60 * MIN) return Math.max(1, Math.round(ms / MIN)) + " мин";
-  if (ms < DAY) return Math.round(ms / (60 * MIN)) + " ч";
+  if (ms < 60 * MIN) return Math.max(1, Math.round(ms / MIN)) + tr(" мин");
+  if (ms < DAY) return Math.round(ms / (60 * MIN)) + tr(" ч");
   const d = Math.round(ms / DAY);
-  if (d < 31) return d + " д";
-  if (d < 365) return (Math.round(d / 30 * 10) / 10) + " мес";
-  return (Math.round(d / 365 * 10) / 10) + " г";
+  if (d < 31) return d + tr(" д");
+  if (d < 365) return (Math.round(d / 30 * 10) / 10) + tr(" мес");
+  return (Math.round(d / 365 * 10) / 10) + tr(" г");
 }
 
 /* ================= DERIVED DATA ================= */
@@ -418,7 +456,7 @@ function streakInfo() {
 }
 const live = c => !c.suspended;
 function dueCards() { const eod = endOfToday(); return DB.cards.filter(c => live(c) && c.state > 0 && new Date(c.due) < eod).sort((a, b) => new Date(a.due) - new Date(b.due)); }
-const srcRank = { lesson: 0, manual: 1, anki: 2 };
+const srcRank = { lesson: 0, manual: 1, reading: 1, anki: 2 };
 function newCards() {
   const left = Math.max(0, SET.newPerDay - ((statsMap()[dayKey(new Date())] || {}).new_cards || 0));
   return DB.cards.filter(c => live(c) && c.state === 0)
@@ -439,11 +477,11 @@ function setSyncUI() {
   const pend = DB.outbox.length;
   el.className = "sync" + (syncing ? " busy" : (lastSyncError || !navigator.onLine) ? " off" : "");
   let txt;
-  if (syncing) txt = "Синхронизация…";
-  else if (!navigator.onLine) txt = "Нет сети" + (pend ? `, ${pend} ждут отправки` : "");
-  else if (lastSyncError) txt = "Не удалось синхронизировать" + (pend ? `, ${pend} ждут` : "");
-  else if (DB.syncedAt) { const d = new Date(DB.syncedAt); txt = `Синхронизировано ${pad(d.getHours())}:${pad(d.getMinutes())}`; }
-  else txt = "Еще не синхронизировано";
+  if (syncing) txt = tr("Синхронизация…");
+  else if (!navigator.onLine) txt = tr("Нет сети") + (pend ? `${tr(", {0} ждут отправки", pend)}` : "");
+  else if (lastSyncError) txt = tr("Не удалось синхронизировать") + (pend ? `${tr(", {0} ждут", pend)}` : "");
+  else if (DB.syncedAt) { const d = new Date(DB.syncedAt); txt = `${tr("Синхронизировано {0}:{1}", pad(d.getHours()), pad(d.getMinutes()))}`; }
+  else txt = tr("Еще не синхронизировано");
   el.innerHTML = `<i></i>${esc(txt)}`;
 }
 async function fetchAll(table, cols = "*") {
@@ -477,7 +515,7 @@ async function flush() {
       const permanent = e && e.code && /^(23|22|42)/.test(String(e.code));
       op.tries = (op.tries || 0) + 1;
       if (permanent || op.tries > 6) {
-        if (e.code === "23505") toast("Такая карточка уже есть в словаре");
+        if (e.code === "23505") toast(tr("Такая карточка уже есть в словаре"));
         DB.outbox.shift(); persist("outbox"); continue;
       }
       persist("outbox"); throw e;
@@ -501,6 +539,7 @@ async function sync(opts = {}) {
       if (les.error) throw les.error; if (stats.error) throw stats.error;
       DB.cards = cards; DB.lessons = les.data; DB.stats = stats.data; DB.attempts = attempts;
       if (!calls.error) DB.calls = calls.data;
+      await loadArticles().catch(e => console.warn("articles", e));
     } else {
       const stats = await sb.rpc("en_daily_stats", { p_tz: TZ }); if (!stats.error) DB.stats = stats.data;
     }
@@ -527,7 +566,7 @@ async function boot() {
   USER = data.session.user;
   if (!LS.get("owner", false)) {
     const { data: own, error } = await sb.rpc("en_is_owner");
-    if (error) { if (DB.cards.length) return startApp(); return renderAuth("Нет связи с сервером. Проверьте интернет."); }
+    if (error) { if (DB.cards.length) return startApp(); return renderAuth(tr("Нет связи с сервером. Проверьте интернет.")); }
     if (!own) return renderClaim();
     LS.set("owner", true);
   }
@@ -538,24 +577,25 @@ function renderAuth(msg = "") {
   $("#main").innerHTML = `
     <div class="auth">
       <h1>English</h1>
-      <p class="muted">Личный тренажер: слова и ошибки с уроков, повторение по расписанию, календарь занятий.</p>
+      <p class="muted">${tr("Личный тренажер: слова и ошибки с уроков, повторение по расписанию, календарь занятий.")}</p>
       <div class="panel stack">
-        <div class="field"><label class="lbl" for="em">Почта</label><input type="email" id="em" autocomplete="username" inputmode="email" value="${esc(LS.get("email", ""))}"></div>
-        <div class="field"><label class="lbl" for="pw">Пароль</label><input type="password" id="pw" autocomplete="current-password"></div>
-        <button class="btn primary big" id="go">Войти</button>
+        <div class="field"><label class="lbl" for="lng">${tr("Язык интерфейса")}</label>${langSelect("lng")}</div>
+        <div class="field"><label class="lbl" for="em">${tr("Почта")}</label><input type="email" id="em" autocomplete="username" inputmode="email" value="${esc(LS.get("email", ""))}"></div>
+        <div class="field"><label class="lbl" for="pw">${tr("Пароль")}</label><input type="password" id="pw" autocomplete="current-password"></div>
+        <button class="btn primary big" id="go">${tr("Войти")}</button>
         <div class="err" id="err">${esc(msg)}</div>
-        <p class="muted" style="font-size:13px;margin:0">Вход нужен один раз на устройстве, дальше приложение помнит вас. Если пароль забылся, его можно сбросить через Claude.</p>
+        <p class="muted" style="font-size:13px;margin:0">${tr("Вход нужен один раз на устройстве, дальше приложение помнит вас. Если пароль забылся, его можно сбросить через Claude.")}</p>
       </div>
     </div>`;
   const go = async () => {
     const email = $("#em").value.trim(), password = $("#pw").value;
-    if (!email || !password) { $("#err").textContent = "Введите почту и пароль."; return; }
+    if (!email || !password) { $("#err").textContent = tr("Введите почту и пароль."); return; }
     $("#go").disabled = true; $("#err").textContent = "";
     const res = await sb.auth.signInWithPassword({ email, password });
     $("#go").disabled = false;
     if (res.error) {
       const m = res.error.message || "";
-      $("#err").textContent = /Invalid login/i.test(m) ? "Неверная почта или пароль." : /fetch|network/i.test(m) ? "Нет связи с сервером. Проверьте интернет." : m;
+      $("#err").textContent = /Invalid login/i.test(m) ? tr("Неверная почта или пароль.") : /fetch|network/i.test(m) ? tr("Нет связи с сервером. Проверьте интернет.") : m;
       return;
     }
     LS.set("email", email);
@@ -569,9 +609,9 @@ function renderClaim() {
   $("#tabbar").classList.add("hidden");
   $("#main").innerHTML = `
     <div class="auth">
-      <h1>Нет доступа</h1>
-      <p class="muted">Этот аккаунт не привязан к тренажеру. Войдите под своей почтой.</p>
-      <button class="btn primary big" id="out">Войти под другим аккаунтом</button>
+      <h1>${tr("Нет доступа")}</h1>
+      <p class="muted">${tr("Этот аккаунт не привязан к тренажеру. Войдите под своей почтой.")}</p>
+      <button class="btn primary big" id="out">${tr("Войти под другим аккаунтом")}</button>
     </div>`;
   $("#out").onclick = async () => { await sb.auth.signOut(); LS.set("owner", false); renderAuth(); };
 }
@@ -587,7 +627,8 @@ function route() {
   const h = (location.hash || "#today").slice(1);
   if (h === "add") { location.replace("#words"); setTimeout(() => openCardSheet(null), 50); return; }
   const [v, p] = h.split(/-(.+)/);
-  VIEW = ["today", "review", "lessons", "lesson", "words", "calendar", "settings", "call"].includes(v) ? v : "today";
+  if (VIEW === "read") { try { speechSynthesis.cancel(); } catch (e) {} XREQ++; closeSheet(); }
+  VIEW = ["today", "review", "lessons", "lesson", "words", "calendar", "settings", "call", "read"].includes(v) ? v : "today";
   PARAM = p || null;
   if (CALL && CALL.phase === "live" && (VIEW !== "call" || PARAM)) endCall();
   if (VIEW === "review" && (!SES || !SES.queue.length)) startSession();
@@ -599,7 +640,7 @@ function render() {
   if (!USER) return;
   document.querySelectorAll("nav.tabbar a").forEach(a => a.classList.toggle("on", a.dataset.v === VIEW || (VIEW === "lesson" && a.dataset.v === "lessons") || ((VIEW === "settings" || VIEW === "call") && a.dataset.v === "today")));
   $("#tabbar").classList.toggle("hidden", VIEW === "call" && !PARAM && !!CALL);
-  const views = { today: renderToday, review: renderReview, lessons: renderLessons, lesson: renderLesson, words: renderWords, calendar: renderCalendar, settings: renderSettings, call: renderCall };
+  const views = { today: renderToday, review: renderReview, lessons: renderLessons, lesson: renderLesson, words: renderWords, calendar: renderCalendar, settings: renderSettings, call: renderCall, read: renderRead };
   views[VIEW]();
   setSyncUI(); updateBadge();
 }
@@ -620,40 +661,45 @@ function renderToday() {
   const lesson = DB.lessons[0];
   const standalone = matchMedia("(display-mode: standalone)").matches;
   $("#main").innerHTML = `
-    ${topbar(`${fmtDate(today)}`, `<button class="iconbtn" aria-label="Настройки" onclick="location.hash='#settings'">⚙</button>`)}
+    ${topbar(`${fmtDate(today)}`, `<button class="iconbtn" aria-label="${tr("Настройки")}" onclick="location.hash='#settings'">⚙</button>`)}
     <div class="stack">
       <div class="panel hero">
-        <div class="eyebrow">План на сегодня</div>
+        <div class="eyebrow">${tr("План на сегодня")}</div>
         <div class="nums">
-          <div><div class="n">${due}</div><div class="l">${plural(due, "карточка", "карточки", "карточек")} к повторению</div></div>
+          <div><div class="n">${due}</div><div class="l">${tr("{0} к повторению", plural(due, "карточка", "карточки", "карточек"))}</div></div>
           <div><div class="n">${nw}</div><div class="l">${plural(nw, "новая", "новые", "новых")}</div></div>
         </div>
-        <button class="btn primary big" ${due + nw ? "" : "disabled"} onclick="startSession(true)">${due + nw ? "Начать повторение" : "На сегодня все повторено"}</button>
+        <button class="btn primary big" ${due + nw ? "" : "disabled"} onclick="startSession(true)">${due + nw ? tr("Начать повторение") : tr("На сегодня все повторено")}</button>
       </div>
       <div class="panel streak">
         <svg class="ring" viewBox="0 0 64 64" aria-hidden="true"><circle class="bg" cx="32" cy="32" r="${R}"/><circle class="fg" cx="32" cy="32" r="${R}" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - pct)}" transform="rotate(-90 32 32)"/></svg>
         <div>
-          <div style="font-weight:700;font-size:17px">${cur ? `Серия ${cur} ${plural(cur, "день", "дня", "дней")}` : "Серия начнется сегодня"}</div>
-          <div class="muted" style="font-size:14px">Сегодня ${done} из ${goal} ${plural(goal, "действия", "действий", "действий")}: повторения, упражнения, звонки</div>
+          <div style="font-weight:700;font-size:17px">${cur ? `${tr("Серия {0} {1}", cur, plural(cur, "день", "дня", "дней"))}` : tr("Серия начнется сегодня")}</div>
+          <div class="muted" style="font-size:14px">${tr("Сегодня {0} из {1} {2}: повторения, упражнения, звонки", done, goal, plural(goal, "действия", "действий", "действий"))}</div>
         </div>
-        <div class="week" style="grid-column:1 / -1">${week.map(w => `<div>${WD[(w.d.getDay() + 6) % 7]}<b class="${w.on ? "on" : ""} ${w.today ? "today" : ""}">${w.d.getDate()}</b></div>`).join("")}</div>
+        <div class="week" style="grid-column:1 / -1">${week.map(w => `<div>${wd((w.d.getDay() + 6) % 7)}<b class="${w.on ? "on" : ""} ${w.today ? "today" : ""}">${w.d.getDate()}</b></div>`).join("")}</div>
       </div>
       ${lesson ? `<a class="panel lessoncard" href="#lesson-${lesson.id}">
-          <div class="eyebrow">Последний урок</div>
+          <div class="eyebrow">${tr("Последний урок")}</div>
           <div class="t">${esc(lesson.title)}</div>
           <div class="muted" style="font-size:14px">${fmtDate(new Date(lesson.lesson_date + "T12:00:00"))}${lesson.teacher ? " · " + esc(lesson.teacher) : ""} · ${lessonProgressText(lesson)}</div>
-        </a>` : `<div class="panel muted">Уроков пока нет. После занятия напишите Claude «разбери урок», и он появится здесь.</div>`}
+        </a>` : `<div class="panel muted">${tr("Уроков пока нет. После занятия напишите Claude «разбери урок», и он появится здесь.")}</div>`}
       <a class="panel callcard" href="#call">
         <div class="ic" aria-hidden="true">☎</div>
-        <div class="t">Позвонить репетитору</div>
+        <div class="t">${tr("Позвонить репетитору")}</div>
         <div class="muted" style="font-size:14px">${lastCallLine()}</div>
       </a>
+      <a class="panel callcard" href="#read">
+        <div class="ic" aria-hidden="true">📰</div>
+        <div class="t">${tr("Почитать новости")}</div>
+        <div class="muted" style="font-size:14px">${tr("AI, роботы и технологии простым английским")}</div>
+      </a>
       <div class="row">
-        <button class="btn" style="flex:1" onclick="openCardSheet(null)">＋ Добавить слово</button>
-        <button class="btn" style="flex:1" onclick="location.hash='#calendar'">Календарь</button>
+        <button class="btn" style="flex:1" onclick="openCardSheet(null)">${tr("＋ Добавить слово")}</button>
+        <button class="btn" style="flex:1" onclick="location.hash='#calendar'">${tr("Календарь")}</button>
       </div>
-      ${!standalone && deferredInstall ? `<button class="btn big" id="inst">Установить приложение на телефон</button>` : ""}
-      ${!standalone && !deferredInstall ? `<p class="muted" style="font-size:13px">Чтобы приложение было на главном экране: меню Chrome ⋮ → «Установить приложение» или «Добавить на главный экран».</p>` : ""}
+      ${!standalone && deferredInstall ? `<button class="btn big" id="inst">${tr("Установить приложение на телефон")}</button>` : ""}
+      ${!standalone && !deferredInstall ? `<p class="muted" style="font-size:13px">${tr("Чтобы приложение было на главном экране: меню Chrome ⋮ → «Установить приложение» или «Добавить на главный экран».")}</p>` : ""}
     </div>`;
   const inst = $("#inst"); if (inst) inst.onclick = async () => { deferredInstall.prompt(); await deferredInstall.userChoice; deferredInstall = null; render(); };
 }
@@ -661,7 +707,7 @@ function lessonProgressText(l) {
   const ex = l.exercises || {}; const st = lessonAttemptState(l.id);
   let total = 0, ok = 0;
   ["fix", "choice", "order", "translate"].forEach(s => { const n = (ex[s] || []).length; total += n; for (let i = 0; i < n; i++) if (st[s][i] === true) ok++; });
-  return total ? `упражнения ${ok}/${total}` : "без упражнений";
+  return total ? `${tr("упражнения {0}/{1}", ok, total)}` : tr("без упражнений");
 }
 
 /* ================= REVIEW ================= */
@@ -681,13 +727,13 @@ function renderReview() {
   if (!SES.queue.length) {
     SES.finished = true;
     const s = SES.counts, total = s[1] + s[2] + s[3] + s[4];
-    $("#main").innerHTML = `${topbar("Повторение")}
+    $("#main").innerHTML = `${topbar(tr("Повторение"))}
       <div class="panel done">
-        <div class="big">${total ? "Готово" : "Пусто"}</div>
-        <div class="muted">${total ? `Повторено ${total} ${plural(total, "карточка", "карточки", "карточек")}. Снова: ${s[1]}, трудно: ${s[2]}, хорошо: ${s[3]}, легко: ${s[4]}.` : "На сегодня карточек к повторению нет. Можно добавить новые слова или пройти упражнения урока."}</div>
+        <div class="big">${total ? tr("Готово") : tr("Пусто")}</div>
+        <div class="muted">${total ? `${tr("Повторено {0} {1}. Снова: {2}, трудно: {3}, хорошо: {4}, легко: {5}.", total, plural(total, "карточка", "карточки", "карточек"), s[1], s[2], s[3], s[4])}` : tr("На сегодня карточек к повторению нет. Можно добавить новые слова или пройти упражнения урока.")}</div>
         <div class="row" style="justify-content:center">
-          <button class="btn" onclick="location.hash='#today'">На главную</button>
-          ${DB.lessons[0] ? `<button class="btn primary" onclick="location.hash='#lesson-${DB.lessons[0].id}'">Упражнения урока</button>` : ""}
+          <button class="btn" onclick="location.hash='#today'">${tr("На главную")}</button>
+          ${DB.lessons[0] ? `<button class="btn primary" onclick="location.hash='#lesson-${DB.lessons[0].id}'">${tr("Упражнения урока")}</button>` : ""}
         </div>
       </div>`;
     queueSync(200);
@@ -697,16 +743,16 @@ function renderReview() {
   if (!(c.id in SES.flip)) SES.flip[c.id] = c.kind !== "fix" && (SET.dir === "ru-en" || (SET.dir === "mix" && Math.random() < 0.5));
   const flip = SES.flip[c.id];
   const pctDone = SES.total ? SES.done / (SES.done + SES.queue.length) : 0;
-  const kindChip = c.kind === "fix" ? `<span class="chip pen kind">${c.source === "call" ? "Ошибка со звонка" : "Ошибка с урока"}</span>` : c.state === 0 ? `<span class="chip kind">Новое</span>` : c.state === 2 ? "" : `<span class="chip grey kind">Изучается</span>`;
+  const kindChip = c.kind === "fix" ? `<span class="chip pen kind">${c.source === "call" ? tr("Ошибка со звонка") : tr("Ошибка с урока")}</span>` : c.state === 0 ? `<span class="chip kind">${tr("Новое")}</span>` : c.state === 2 ? "" : `<span class="chip grey kind">${tr("Изучается")}</span>`;
   let front, back;
   if (c.kind === "fix") {
-    front = `<div class="q">Как сказать правильно?</div><div class="wrong">${esc(c.front)}</div>`;
+    front = `<div class="q">${tr("Как сказать правильно?")}</div><div class="wrong">${esc(c.front)}</div>`;
     back = `<div class="ans">${hl(c.back)}</div>${c.analysis ? analysisHTML(c.analysis, null, null, unitFromNote(c.note)) : (c.note ? `<div class="note">${hl(c.note)}</div>` : "")}`;
   } else if (!flip) {
     front = `<div class="term">${esc(c.front)}</div>${c.ipa ? `<div class="ipa">${esc(c.ipa)}</div>` : ""}`;
     back = `<div class="ans">${esc(c.back)}</div>${c.example ? `<div class="ex">${esc(c.example)}</div>` : ""}${c.note ? `<div class="note">${hl(c.note)}</div>` : ""}`;
   } else {
-    front = `<div class="q">Как это по-английски?</div><div class="term">${esc(c.back)}</div>`;
+    front = `<div class="q">${tr("Как это по-английски?")}</div><div class="term">${esc(c.back)}</div>`;
     back = `<div class="ans">${esc(c.front)}</div>${c.ipa ? `<div class="ipa">${esc(c.ipa)}</div>` : ""}${c.example ? `<div class="ex">${esc(c.example)}</div>` : ""}${c.note ? `<div class="note">${hl(c.note)}</div>` : ""}`;
   }
   const sayText = c.kind === "fix" ? strip(c.back) : c.front;
@@ -714,24 +760,24 @@ function renderReview() {
   const now = new Date();
   const prev = [1, 2, 3, 4].map(r => fmtIv(schedule(c, r, now).due, now));
   $("#main").innerHTML = `
-    ${topbar("Повторение", `<span class="mono muted">${SES.done} / ${SES.done + SES.queue.length}</span>`)}
+    ${topbar(tr("Повторение"), `<span class="mono muted">${SES.done} / ${SES.done + SES.queue.length}</span>`)}
     <div class="stack">
       <div class="progress"><i style="width:${pctDone * 100}%"></i></div>
       <div class="flash" id="flash">
         ${kindChip}
-        ${showSay ? `<button class="say" id="say">▶ Слушать</button>` : ""}
+        ${showSay ? `<button class="say" id="say">${tr("▶ Слушать")}</button>` : ""}
         ${front}
         ${SES.shown ? `<hr>${back}` : ""}
       </div>
       ${SES.shown
         ? `<div class="rates">
-            <button class="r1" onclick="rate(1)">Снова<small>${prev[0]}</small></button>
-            <button class="r2" onclick="rate(2)">Трудно<small>${prev[1]}</small></button>
-            <button class="r3" onclick="rate(3)">Хорошо<small>${prev[2]}</small></button>
-            <button class="r4" onclick="rate(4)">Легко<small>${prev[3]}</small></button>
+            <button class="r1" onclick="rate(1)">${tr("Снова")}<small>${prev[0]}</small></button>
+            <button class="r2" onclick="rate(2)">${tr("Трудно")}<small>${prev[1]}</small></button>
+            <button class="r3" onclick="rate(3)">${tr("Хорошо")}<small>${prev[2]}</small></button>
+            <button class="r4" onclick="rate(4)">${tr("Легко")}<small>${prev[3]}</small></button>
           </div>`
-        : `<button class="btn primary big" id="showBtn">Показать ответ</button>`}
-      <div class="row muted" style="font-size:13px"><span>${c.source === "lesson" ? "С урока" : c.source === "anki" ? "Из Anki" : "Добавлено вручную"}</span><span class="spacer"></span><button class="linkbtn" onclick="openCardSheet('${c.id}')">Изменить</button></div>
+        : `<button class="btn primary big" id="showBtn">${tr("Показать ответ")}</button>`}
+      <div class="row muted" style="font-size:13px"><span>${c.source === "lesson" ? tr("С урока") : c.source === "anki" ? tr("Из Anki") : c.source === "reading" ? tr("Из чтения") : tr("Добавлено вручную")}</span><span class="spacer"></span><button class="linkbtn" onclick="openCardSheet('${c.id}')">${tr("Изменить")}</button></div>
     </div>`;
   setSyncUI();
   const sb_ = $("#say"); if (sb_) sb_.onclick = () => speak(sayText);
@@ -760,44 +806,44 @@ document.addEventListener("keydown", e => {
 
 /* ================= LESSONS ================= */
 function renderLessons() {
-  $("#main").innerHTML = `${topbar("Уроки")}
+  $("#main").innerHTML = `${topbar(tr("Уроки"))}
     ${DB.lessons.length ? `<div class="list">${DB.lessons.map(l => {
       const nCards = DB.cards.filter(c => c.lesson_id === l.id).length;
       return `<a class="item" href="#lesson-${l.id}" style="text-decoration:none;color:inherit">
         <span class="f">${esc(l.title)}</span>
         <span class="b">${fmtDate(new Date(l.lesson_date + "T12:00:00"))}${l.teacher ? " · " + esc(l.teacher) : ""} · ${nCards} ${plural(nCards, "карточка", "карточки", "карточек")} · ${lessonProgressText(l)}</span>
         <span class="s muted">›</span></a>`; }).join("")}</div>`
-      : `<div class="panel muted">Уроков пока нет. После занятия напишите Claude «разбери урок»: он заберет запись из Plaud, сделает разбор и добавит его сюда.</div>`}`;
+      : `<div class="panel muted">${tr("Уроков пока нет. После занятия напишите Claude «разбери урок»: он заберет запись из Plaud, сделает разбор и добавит его сюда.")}</div>`}`;
 }
 let LESS = { sec: "fix", pos: { fix: 0, choice: 0, order: 0, translate: 0 }, order: null };
 function renderLesson() {
   const l = DB.lessons.find(x => x.id === PARAM);
-  if (!l) { $("#main").innerHTML = `${topbar("Урок")}<div class="panel muted">Урок не найден. Возможно, данные еще синхронизируются.</div>`; return; }
+  if (!l) { $("#main").innerHTML = `${topbar(tr("Урок"))}<div class="panel muted">${tr("Урок не найден. Возможно, данные еще синхронизируются.")}</div>`; return; }
   if (LESS.id !== l.id) LESS = { id: l.id, sec: null, pos: { fix: 0, choice: 0, order: 0, translate: 0 }, order: null };
   const ex = l.exercises || {}; const st = lessonAttemptState(l.id);
-  const secs = [["fix", "Ошибки"], ["choice", "Выбор формы"], ["order", "Порядок слов"], ["translate", "Перевод"]].filter(([k]) => (ex[k] || []).length);
+  const secs = [["fix", tr("Ошибки")], ["choice", tr("Выбор формы")], ["order", tr("Порядок слов")], ["translate", tr("Перевод")]].filter(([k]) => (ex[k] || []).length);
   if (!LESS.sec && secs.length) LESS.sec = secs[0][0];
   const cnt = k => `${Object.values(st[k]).filter(v => v === true).length}/${(ex[k] || []).length}`;
   const nCards = DB.cards.filter(c => c.lesson_id === l.id).length;
   $("#main").innerHTML = `
-    <div class="topbar"><div><button class="linkbtn" onclick="location.hash='#lessons'">← Уроки</button><h1 style="margin-top:6px">${esc(l.title)}</h1>
-      <div class="muted" style="font-size:14px">${fmtDate(new Date(l.lesson_date + "T12:00:00"))}${l.teacher ? " · " + esc(l.teacher) : ""}${l.duration_min ? " · " + l.duration_min + " мин" : ""}</div>
+    <div class="topbar"><div><button class="linkbtn" onclick="location.hash='#lessons'">${tr("← Уроки")}</button><h1 style="margin-top:6px">${esc(l.title)}</h1>
+      <div class="muted" style="font-size:14px">${fmtDate(new Date(l.lesson_date + "T12:00:00"))}${l.teacher ? " · " + esc(l.teacher) : ""}${l.duration_min ? " · " + l.duration_min + tr(" мин") : ""}</div>
       <button class="sync" id="syncBtn" onclick="sync({force:true})"><i></i></button></div></div>
     <div class="stack">
       ${(l.topics || []).length ? `<div class="row">${l.topics.map(t => `<span class="chip grey">${esc(t)}</span>`).join("")}</div>` : ""}
       ${l.summary ? `<p style="margin:0">${esc(l.summary)}</p>` : ""}
-      <div class="panel row"><span>${nCards} ${plural(nCards, "карточка", "карточки", "карточек")} с этого урока уже в повторении</span><span class="spacer"></span><button class="btn" onclick="location.hash='#words';WFILTER='lesson:${l.id}'">Посмотреть</button></div>
-      ${(l.focus || []).length ? `<h2>Фокус на следующее занятие</h2><div class="focus">${l.focus.map(f => `<div><strong>${esc(f.title)}</strong>${f.detail ? `<br><span class="muted" style="font-size:14px">${esc(f.detail)}</span>` : ""}${f.example ? `<br><em>${esc(f.example)}</em>` : ""}</div>`).join("")}</div>` : ""}
-      ${(ex.fix || []).length ? `<h2>Ошибки по типам</h2><div class="types">${errorTypes(ex.fix).map(([t, n]) => `<span>${esc(t)}<b>×${n}</b></span>`).join("")}</div>` : ""}
-      ${secs.length ? `<h2>Упражнения</h2>
+      <div class="panel row"><span>${tr("{0} {1} с этого урока уже в повторении", nCards, plural(nCards, "карточка", "карточки", "карточек"))}</span><span class="spacer"></span><button class="btn" onclick="location.hash='#words';WFILTER='lesson:${l.id}'">${tr("Посмотреть")}</button></div>
+      ${(l.focus || []).length ? `<h2>${tr("Фокус на следующее занятие")}</h2><div class="focus">${l.focus.map(f => `<div><strong>${esc(f.title)}</strong>${f.detail ? `<br><span class="muted" style="font-size:14px">${esc(f.detail)}</span>` : ""}${f.example ? `<br><em>${esc(f.example)}</em>` : ""}</div>`).join("")}</div>` : ""}
+      ${(ex.fix || []).length ? `<h2>${tr("Ошибки по типам")}</h2><div class="types">${errorTypes(ex.fix).map(([t, n]) => `<span>${esc(t)}<b>×${n}</b></span>`).join("")}</div>` : ""}
+      ${secs.length ? `<h2>${tr("Упражнения")}</h2>
         <div class="segs" role="tablist">${secs.map(([k, n]) => `<button role="tab" aria-selected="${LESS.sec === k}" onclick="LESS.sec='${k}';renderLesson()">${n}<b>${cnt(k)}</b></button>`).join("")}</div>
         <div class="panel" id="expanel"></div>` : ""}
-      ${(l.good || []).length ? `<h2>Что получилось хорошо</h2><div class="focus good">${l.good.map(g => `<div>${g.t ? `<span class="mono muted">${esc(g.t)}</span> ` : ""}<strong>${esc(g.quote)}</strong>${g.why ? `<br><span class="muted" style="font-size:14px">${esc(g.why)}</span>` : ""}</div>`).join("")}</div>` : ""}
+      ${(l.good || []).length ? `<h2>${tr("Что получилось хорошо")}</h2><div class="focus good">${l.good.map(g => `<div>${g.t ? `<span class="mono muted">${esc(g.t)}</span> ` : ""}<strong>${esc(g.quote)}</strong>${g.why ? `<br><span class="muted" style="font-size:14px">${esc(g.why)}</span>` : ""}</div>`).join("")}</div>` : ""}
     </div>`;
   if (secs.length) renderExercise(l);
 }
 function errorTypes(fix) {
-  const m = {}; fix.forEach(f => { const t = f.type || "другое"; m[t] = (m[t] || 0) + 1; });
+  const m = {}; fix.forEach(f => { const t = f.type || tr("другое"); m[t] = (m[t] || 0) + 1; });
   return Object.entries(m).sort((a, b) => b[1] - a[1]);
 }
 function recordAttempt(l, section, item, correct) {
@@ -808,7 +854,7 @@ function recordAttempt(l, section, item, correct) {
 function exDots(panel, n, cur, state, onPick) {
   const d = document.createElement("div"); d.className = "dots";
   for (let i = 0; i < n; i++) {
-    const b = document.createElement("button"); b.textContent = i + 1; b.setAttribute("aria-label", "Задание " + (i + 1));
+    const b = document.createElement("button"); b.textContent = i + 1; b.setAttribute("aria-label", tr("Задание ") + (i + 1));
     if (state[i] === true) b.classList.add("ok"); else if (state[i] === false) b.classList.add("bad");
     if (i === cur) b.classList.add("cur"); b.onclick = () => onPick(i); d.appendChild(b);
   }
@@ -820,25 +866,25 @@ function renderExercise(l) {
   let p = LESS.pos[sec] % data.length; LESS.pos[sec] = p;
   const it = data[p], state = lessonAttemptState(l.id)[sec];
   const go = i => { LESS.pos[sec] = (i + data.length) % data.length; LESS.order = null; renderExercise(l); };
-  const nav = `<div class="row" style="margin-top:12px"><span class="spacer"></span><button class="btn ghost" id="xprev">←</button><button class="btn" id="xnext">Дальше →</button></div>`;
+  const nav = `<div class="row" style="margin-top:12px"><span class="spacer"></span><button class="btn ghost" id="xprev">←</button><button class="btn" id="xnext">${tr("Дальше →")}</button></div>`;
   const chip = u => u ? `<div><span class="chip">Murphy · ${esc(u)}</span></div>` : "";
   if (sec === "fix" || sec === "translate") {
     const prompt = sec === "fix"
       ? `<div class="said"><div class="row muted" style="font-size:12px">${it.t ? `<span class="mono">${esc(it.t)}</span>` : ""}${it.type ? `<span class="chip pen">${esc(it.type)}</span>` : ""}</div><q>${esc(it.q)}</q></div>`
       : `<div class="sent">${esc(it.ru)}</div>`;
     const model = sec === "fix" ? it.show : it.model, rule = sec === "fix" ? it.rule : it.note;
-    panel.innerHTML = `<div class="muted" style="font-size:13px;margin-bottom:8px">Задание ${p + 1} из ${data.length}</div>${prompt}
-      <label class="lbl" for="xin">Ваш вариант по-английски</label>
+    panel.innerHTML = `<div class="muted" style="font-size:13px;margin-bottom:8px">${tr("Задание {0} из {1}", p + 1, data.length)}</div>${prompt}
+      <label class="lbl" for="xin">${tr("Ваш вариант по-английски")}</label>
       <input type="text" id="xin" autocomplete="off" autocapitalize="off" spellcheck="false">
-      <div class="row" style="margin-top:10px"><button class="btn primary" id="xchk">Проверить</button><button class="btn ghost" id="xshow">Показать ответ</button></div>
+      <div class="row" style="margin-top:10px"><button class="btn primary" id="xchk">${tr("Проверить")}</button><button class="btn ghost" id="xshow">${tr("Показать ответ")}</button></div>
       <div id="xfb"></div>${nav}`;
     const inp = $("#xin");
     const fb = (ok, given, manual) => {
       const alts = (it.a || []).slice(1, 4).map(esc).join(" · ");
-      $("#xfb").innerHTML = `<div class="fb ${ok ? "ok" : "bad"}"><div class="v">${ok ? (manual ? "Засчитано" : "Верно") : "Пока не совпадает"}</div>
+      $("#xfb").innerHTML = `<div class="fb ${ok ? "ok" : "bad"}"><div class="v">${ok ? (manual ? tr("Засчитано") : tr("Верно")) : tr("Пока не совпадает")}</div>
         ${sec === "fix" && it.analysis ? analysisHTML(it.analysis, null, model, it.u) : `<div class="r">${hl(model)}</div>${rule ? `<div>${esc(rule)}</div>` : ""}${chip(it.u)}`}
-        ${alts ? `<div class="muted" style="font-size:13px">Тоже подходит: ${alts}</div>` : ""}
-        <div class="row"><button class="linkbtn" id="xsay">▶ Послушать</button>${!ok && given ? `<span class="spacer"></span><button class="linkbtn" id="xovr">Мой вариант тоже верный</button>` : ""}</div></div>`;
+        ${alts ? `<div class="muted" style="font-size:13px">${tr("Тоже подходит: {0}", alts)}</div>` : ""}
+        <div class="row"><button class="linkbtn" id="xsay">${tr("▶ Послушать")}</button>${!ok && given ? `<span class="spacer"></span><button class="linkbtn" id="xovr">${tr("Мой вариант тоже верный")}</button>` : ""}</div></div>`;
       $("#xsay").onclick = () => speak(strip(model));
       const o = $("#xovr"); if (o) o.onclick = () => { recordAttempt(l, sec, p, true); fb(true, given, true); redots(); };
     };
@@ -848,14 +894,14 @@ function renderExercise(l) {
     inp.onkeydown = e => { if (e.key === "Enter") $("#xchk").click(); };
     redots();
   } else if (sec === "choice") {
-    panel.innerHTML = `<div class="muted" style="font-size:13px;margin-bottom:8px">Задание ${p + 1} из ${data.length}</div>
+    panel.innerHTML = `<div class="muted" style="font-size:13px;margin-bottom:8px">${tr("Задание {0} из {1}", p + 1, data.length)}</div>
       <div class="sent">${esc(it.s).replace("___", `<span class="gap" id="gap">&nbsp;</span>`)}</div>
       <div class="opts">${it.o.map((o, i) => `<button class="opt" data-i="${i}">${esc(o)}</button>`).join("")}</div><div id="xfb"></div>${nav}`;
     panel.querySelectorAll(".opt").forEach(b => b.onclick = () => {
       const sel = +b.dataset.i, ok = sel === it.a; recordAttempt(l, sec, p, ok);
       panel.querySelectorAll(".opt").forEach(x => { const i = +x.dataset.i; x.disabled = true; if (i === it.a) x.classList.add("ok"); else if (i === sel) x.classList.add("bad"); });
       $("#gap").textContent = it.o[it.a];
-      $("#xfb").innerHTML = `<div class="fb ${ok ? "ok" : "bad"}"><div class="v">${ok ? "Верно" : "Правильно: " + esc(it.o[it.a])}</div><div>${esc(it.why || "")}</div>${chip(it.u)}</div>`;
+      $("#xfb").innerHTML = `<div class="fb ${ok ? "ok" : "bad"}"><div class="v">${ok ? tr("Верно") : tr("Правильно: ") + esc(it.o[it.a])}</div><div>${esc(it.why || "")}</div>${chip(it.u)}</div>`;
       const o = panel.querySelector(".dots"); if (o) o.remove(); exDots(panel, data.length, p, lessonAttemptState(l.id)[sec], go);
     });
     exDots(panel, data.length, p, state, go);
@@ -863,17 +909,17 @@ function renderExercise(l) {
     const words = it.en.split(" ");
     if (!LESS.order || LESS.order.p !== p) LESS.order = { p, pool: shuffle(words.map(w => w)), built: [] };
     const O = LESS.order;
-    panel.innerHTML = `<div class="muted" style="font-size:13px;margin-bottom:8px">Задание ${p + 1} из ${data.length}</div>
-      <div class="muted" style="margin-bottom:10px">${esc(it.ru)}</div><div class="build" id="ob"></div><div class="pool" id="op"></div>
-      <div class="row"><button class="btn primary" id="ochk">Проверить</button><button class="btn ghost" id="ores">Сбросить</button></div><div id="xfb"></div>${nav}`;
+    panel.innerHTML = `<div class="muted" style="font-size:13px;margin-bottom:8px">${tr("Задание {0} из {1}", p + 1, data.length)}</div>
+      <div class="muted" style="margin-bottom:10px">${esc(it.ru)}</div><div class="build" id="ob" data-ph="${tr("Нажимайте на слова ниже")}"></div><div class="pool" id="op"></div>
+      <div class="row"><button class="btn primary" id="ochk">${tr("Проверить")}</button><button class="btn ghost" id="ores">${tr("Сбросить")}</button></div><div id="xfb"></div>${nav}`;
     O.built.forEach((k, idx) => { const t = document.createElement("button"); t.className = "tile"; t.textContent = O.pool[k]; t.onclick = () => { O.built.splice(idx, 1); renderExercise(l); }; $("#ob").appendChild(t); });
     O.pool.forEach((w, k) => { const t = document.createElement("button"); t.className = "tile" + (O.built.includes(k) ? " used" : ""); t.textContent = w; t.onclick = () => { O.built.push(k); renderExercise(l); }; $("#op").appendChild(t); });
     $("#ores").onclick = () => { O.built = []; renderExercise(l); };
     $("#ochk").onclick = () => {
-      if (O.built.length < words.length) { $("#xfb").innerHTML = `<div class="fb bad"><div>Использованы не все слова: ${O.built.length} из ${words.length}.</div></div>`; return; }
+      if (O.built.length < words.length) { $("#xfb").innerHTML = `<div class="fb bad"><div>${tr("Использованы не все слова: {0} из {1}.", O.built.length, words.length)}</div></div>`; return; }
       const ok = norm(O.built.map(k => O.pool[k]).join(" ")) === norm(it.en); recordAttempt(l, sec, p, ok);
       $("#ob").classList.add(ok ? "ok" : "bad");
-      $("#xfb").innerHTML = `<div class="fb ${ok ? "ok" : "bad"}"><div class="v">${ok ? "Верно" : "Порядок другой"}</div>${ok ? "" : `<div class="r">${esc(it.en)}</div>`}<div><button class="linkbtn" id="xsay">▶ Послушать</button></div></div>`;
+      $("#xfb").innerHTML = `<div class="fb ${ok ? "ok" : "bad"}"><div class="v">${ok ? tr("Верно") : tr("Порядок другой")}</div>${ok ? "" : `<div class="r">${esc(it.en)}</div>`}<div><button class="linkbtn" id="xsay">${tr("▶ Послушать")}</button></div></div>`;
       $("#xsay").onclick = () => speak(it.en);
       const o = panel.querySelector(".dots"); if (o) o.remove(); exDots(panel, data.length, p, lessonAttemptState(l.id)[sec], go);
     };
@@ -886,37 +932,37 @@ function renderExercise(l) {
 /* ================= WORDS ================= */
 let WFILTER = "all", WQUERY = "", WLIMIT = 150;
 function cardStatus(c) {
-  if (c.suspended) return `<span class="chip grey">отложено</span>`;
-  if (c.state === 0) return `<span class="chip">новое</span>`;
-  if (c.state === 1 || c.state === 3) return `<span class="chip pen">учу</span>`;
+  if (c.suspended) return `<span class="chip grey">${tr("отложено")}</span>`;
+  if (c.state === 0) return `<span class="chip">${tr("новое")}</span>`;
+  if (c.state === 1 || c.state === 3) return `<span class="chip pen">${tr("учу")}</span>`;
   const days = Math.round((new Date(c.due) - startOfDay(new Date())) / DAY);
-  return days <= 0 ? `<span class="chip ok">сегодня</span>` : `<span class="chip grey">через ${days} д</span>`;
+  return days <= 0 ? `<span class="chip ok">${tr("сегодня")}</span>` : `<span class="chip grey">${tr("через {0} д", days)}</span>`;
 }
 function renderWords() {
-  const filters = [["all", "Все"], ["word", "Слова"], ["phrase", "Фразы"], ["fix", "Ошибки"], ["learning", "Учу"], ["manual", "Мои"], ["anki", "Anki"], ["leech", "Трудные"], ["suspended", "Отложенные"]];
+  const filters = [["all", tr("Все")], ["word", tr("Слова")], ["phrase", tr("Фразы")], ["fix", tr("Ошибки")], ["learning", tr("Учу")], ["manual", tr("Мои")], ["reading", tr("Из чтения")], ["anki", "Anki"], ["leech", tr("Трудные")], ["suspended", tr("Отложенные")]];
   let list = DB.cards.slice();
   if (WFILTER.startsWith("lesson:")) list = list.filter(c => c.lesson_id === WFILTER.slice(7));
   else if (["word", "phrase", "fix"].includes(WFILTER)) list = list.filter(c => c.kind === WFILTER && !c.suspended);
   else if (WFILTER === "learning") list = list.filter(c => (c.state === 1 || c.state === 3) && !c.suspended);
-  else if (WFILTER === "manual" || WFILTER === "anki") list = list.filter(c => c.source === WFILTER);
+  else if (["manual", "reading", "anki"].includes(WFILTER)) list = list.filter(c => c.source === WFILTER);
   else if (WFILTER === "suspended") list = list.filter(c => c.suspended);
   else if (WFILTER === "leech") list = list.filter(c => (c.tags || []).includes("leech") && !c.suspended);
   const q = WQUERY.trim().toLowerCase();
   if (q) list = list.filter(c => (c.front + " " + c.back + " " + (c.example || "")).toLowerCase().includes(q));
   list.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
   const lessonName = WFILTER.startsWith("lesson:") ? (DB.lessons.find(l => l.id === WFILTER.slice(7)) || {}).title : null;
-  $("#main").innerHTML = `${topbar("Слова", `<span class="mono muted">${DB.cards.length}</span>`)}
+  $("#main").innerHTML = `${topbar(tr("Слова"), `<span class="mono muted">${DB.cards.length}</span>`)}
     <div class="stack">
-      <input type="search" id="wq" placeholder="Поиск по словам и переводу" value="${esc(WQUERY)}" aria-label="Поиск">
+      <input type="search" id="wq" placeholder="${tr("Поиск по словам и переводу")}" value="${esc(WQUERY)}" aria-label="${tr("Поиск")}">
       <div class="filters">${lessonName ? `<button aria-pressed="true" data-f="all">✕ ${esc(lessonName)}</button>` : filters.map(([k, n]) => `<button data-f="${k}" aria-pressed="${WFILTER === k}">${n}</button>`).join("")}</div>
       <div class="muted" style="font-size:13px">${list.length} ${plural(list.length, "карточка", "карточки", "карточек")}</div>
       <div class="list">${list.slice(0, WLIMIT).map(c => `<button class="item" data-id="${c.id}">
         <span class="f">${c.kind === "fix" ? `<span style="color:var(--pen);text-decoration:line-through;font-weight:500">${esc(c.front)}</span>` : esc(c.front)}</span>
         <span class="b">${c.kind === "fix" ? hl(c.back) : esc(c.back)}</span>
-        <span class="s">${cardStatus(c)}${(c.tags || []).includes("leech") ? `<br><span class="chip pen" style="margin-top:4px">трудное</span>` : ""}</span></button>`).join("")}</div>
-      ${list.length > WLIMIT ? `<button class="btn" id="more">Показать еще</button>` : ""}
+        <span class="s">${cardStatus(c)}${(c.tags || []).includes("leech") ? `<br><span class="chip pen" style="margin-top:4px">${tr("трудное")}</span>` : ""}</span></button>`).join("")}</div>
+      ${list.length > WLIMIT ? `<button class="btn" id="more">${tr("Показать еще")}</button>` : ""}
     </div>
-    <button class="fab" aria-label="Добавить слово" onclick="openCardSheet(null)">＋</button>`;
+    <button class="fab" aria-label="${tr("Добавить слово")}" onclick="openCardSheet(null)">＋</button>`;
   const wq = $("#wq");
   wq.oninput = () => { WQUERY = wq.value; WLIMIT = 150; const pos = wq.selectionStart; renderWords(); const n = $("#wq"); n.focus(); n.setSelectionRange(pos, pos); };
   document.querySelectorAll(".filters button").forEach(b => b.onclick = () => { WFILTER = b.dataset.f; WLIMIT = 150; renderWords(); });
@@ -929,22 +975,22 @@ function closeSheet() { $("#sheetRoot").innerHTML = ""; }
 function openCardSheet(id) {
   const c = id ? cardById(id) : null;
   const isFix = c && c.kind === "fix";
-  $("#sheetRoot").innerHTML = `<div class="sheet-bg" id="sbg"><div class="sheet" role="dialog" aria-modal="true" aria-label="${c ? "Карточка" : "Новое слово"}">
+  $("#sheetRoot").innerHTML = `<div class="sheet-bg" id="sbg"><div class="sheet" role="dialog" aria-modal="true" aria-label="${c ? tr("Карточка") : tr("Новое слово")}">
     <div class="grab"></div>
-    <div class="row"><h2>${c ? "Карточка" : "Новое слово"}</h2><span class="spacer"></span><button class="iconbtn" aria-label="Закрыть" id="sx">✕</button></div>
-    ${c ? `<div class="row">${cardStatus(c)}<span class="muted" style="font-size:13px">${c.reps || 0} ${plural(c.reps || 0, "повторение", "повторения", "повторений")}${c.lapses ? `, забыто ${c.lapses}` : ""}${c.state === 2 ? ` · интервал ${Math.round(c.interval_days)} д` : ""}</span></div>` : ""}
-    ${isFix && c.analysis ? `<div class="panel">${analysisHTML(c.analysis, c.front, c.back, unitFromNote(c.note))}</div><h2 style="font-size:15px">Редактировать</h2>` : ""}
-    <div class="field"><label class="lbl" for="cf">${isFix ? "Как было сказано" : "Слово или фраза по-английски"}</label>
-      <div class="row" style="flex-wrap:nowrap"><input type="text" id="cf" value="${esc(c ? c.front : "")}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="например, take your time">
+    <div class="row"><h2>${c ? tr("Карточка") : tr("Новое слово")}</h2><span class="spacer"></span><button class="iconbtn" aria-label="${tr("Закрыть")}" id="sx">✕</button></div>
+    ${c ? `<div class="row">${cardStatus(c)}<span class="muted" style="font-size:13px">${c.reps || 0} ${plural(c.reps || 0, "повторение", "повторения", "повторений")}${c.lapses ? `${tr(", забыто {0}", c.lapses)}` : ""}${c.state === 2 ? ` ${tr("· интервал {0} д", Math.round(c.interval_days))}` : ""}</span></div>` : ""}
+    ${isFix && c.analysis ? `<div class="panel">${analysisHTML(c.analysis, c.front, c.back, unitFromNote(c.note))}</div><h2 style="font-size:15px">${tr("Редактировать")}</h2>` : ""}
+    <div class="field"><label class="lbl" for="cf">${isFix ? tr("Как было сказано") : tr("Слово или фраза по-английски")}</label>
+      <div class="row" style="flex-wrap:nowrap"><input type="text" id="cf" value="${esc(c ? c.front : "")}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${tr("например, take your time")}">
       ${isFix ? "" : `<button class="btn" id="ai" style="white-space:nowrap">✨ AI</button>`}</div></div>
-    <div class="muted" id="aimsg" style="font-size:13px">${c ? "" : "Можно ввести слово по-русски или по-английски и нажать AI: перевод, транскрипция, пример и заметка заполнятся сами."}</div>
-    <div class="field"><label class="lbl" for="cb">${isFix ? "Как правильно" : "Перевод"}</label><input type="text" id="cb" value="${esc(c ? c.back : "")}"></div>
-    ${isFix ? "" : `<div class="field"><label class="lbl" for="ci">Транскрипция</label><input type="text" id="ci" value="${esc(c ? c.ipa || "" : "")}"></div>
-    <div class="field"><label class="lbl" for="ce">Пример</label><textarea id="ce">${esc(c ? c.example || "" : "")}</textarea></div>`}
-    <div class="field"><label class="lbl" for="cn">${isFix ? "Правило" : "Заметка"}</label><textarea id="cn">${esc(c ? c.note || "" : "")}</textarea></div>
-    ${isFix ? "" : `<div class="field"><label class="lbl" for="ck">Тип</label><select id="ck"><option value="word">Слово</option><option value="phrase">Фраза</option></select></div>`}
-    <button class="btn primary big" id="csave">Сохранить</button>
-    ${c ? `<div class="row"><button class="btn" id="csay">▶ Слушать</button><button class="btn" id="csusp">${c.suspended ? "Вернуть в повторение" : "Отложить"}</button><button class="btn" id="creset">Учить заново</button><span class="spacer"></span><button class="btn danger" id="cdel">Удалить</button></div><div id="cconfirm"></div>` : ""}
+    <div class="muted" id="aimsg" style="font-size:13px">${c ? "" : tr("Можно ввести слово по-русски или по-английски и нажать AI: перевод, транскрипция, пример и заметка заполнятся сами.")}</div>
+    <div class="field"><label class="lbl" for="cb">${isFix ? tr("Как правильно") : tr("Перевод")}</label><input type="text" id="cb" value="${esc(c ? c.back : "")}"></div>
+    ${isFix ? "" : `<div class="field"><label class="lbl" for="ci">${tr("Транскрипция")}</label><input type="text" id="ci" value="${esc(c ? c.ipa || "" : "")}"></div>
+    <div class="field"><label class="lbl" for="ce">${tr("Пример")}</label><textarea id="ce">${esc(c ? c.example || "" : "")}</textarea></div>`}
+    <div class="field"><label class="lbl" for="cn">${isFix ? tr("Правило") : tr("Заметка")}</label><textarea id="cn">${esc(c ? c.note || "" : "")}</textarea></div>
+    ${isFix ? "" : `<div class="field"><label class="lbl" for="ck">${tr("Тип")}</label><select id="ck"><option value="word">${tr("Слово")}</option><option value="phrase">${tr("Фраза")}</option></select></div>`}
+    <button class="btn primary big" id="csave">${tr("Сохранить")}</button>
+    ${c ? `<div class="row"><button class="btn" id="csay">${tr("▶ Слушать")}</button><button class="btn" id="csusp">${c.suspended ? tr("Вернуть в повторение") : tr("Отложить")}</button><button class="btn" id="creset">${tr("Учить заново")}</button><span class="spacer"></span><button class="btn danger" id="cdel">${tr("Удалить")}</button></div><div id="cconfirm"></div>` : ""}
   </div></div>`;
   const kindSel = $("#ck"); if (kindSel) kindSel.value = c ? (c.kind === "fix" ? "phrase" : c.kind) : "word";
   $("#sbg").onclick = e => { if (e.target.id === "sbg") closeSheet(); };
@@ -953,48 +999,48 @@ function openCardSheet(id) {
   const ai = $("#ai");
   if (ai) ai.onclick = async () => {
     const text = $("#cf").value.trim(); if (!text) { $("#cf").focus(); return; }
-    if (!navigator.onLine) { $("#aimsg").textContent = "Нет сети: AI-заполнение недоступно, но карточку можно сохранить вручную."; return; }
-    ai.disabled = true; $("#aimsg").textContent = "Haiku заполняет карточку…";
+    if (!navigator.onLine) { $("#aimsg").textContent = tr("Нет сети: AI-заполнение недоступно, но карточку можно сохранить вручную."); return; }
+    ai.disabled = true; $("#aimsg").textContent = tr("Haiku заполняет карточку…");
     try {
       const { data, error } = await sb.functions.invoke("en-enrich", { body: { text } });
       if (error) {
         let detail = ""; try { detail = (await error.context.json()).error; } catch (e) {}
-        $("#aimsg").textContent = detail === "no_api_key" ? "Ключ Anthropic еще не добавлен в Supabase (секрет ANTHROPIC_API_KEY)." : detail === "not_owner" ? "Нет доступа: аккаунт не привязан." : "Не получилось заполнить. Попробуйте еще раз или заполните вручную.";
+        $("#aimsg").textContent = detail === "no_api_key" ? tr("Ключ Anthropic еще не добавлен в Supabase (секрет ANTHROPIC_API_KEY).") : detail === "not_owner" ? tr("Нет доступа: аккаунт не привязан.") : tr("Не получилось заполнить. Попробуйте еще раз или заполните вручную.");
       } else {
         $("#cf").value = data.front || text; $("#cb").value = data.ru || ""; $("#ci").value = data.ipa || ""; $("#ce").value = data.example || ""; $("#cn").value = data.note || "";
         if (kindSel) kindSel.value = data.kind === "phrase" ? "phrase" : "word";
-        $("#aimsg").textContent = "Заполнено. Проверьте и сохраните.";
+        $("#aimsg").textContent = tr("Заполнено. Проверьте и сохраните.");
       }
-    } catch (e) { $("#aimsg").textContent = "Не получилось связаться с сервером."; }
+    } catch (e) { $("#aimsg").textContent = tr("Не получилось связаться с сервером."); }
     ai.disabled = false;
   };
   $("#csave").onclick = () => {
     const front = $("#cf").value.trim(), back = $("#cb").value.trim();
-    if (!front || !back) { $("#aimsg").textContent = isFix ? "Заполните обе фразы." : "Нужны слово и перевод."; return; }
+    if (!front || !back) { $("#aimsg").textContent = isFix ? tr("Заполните обе фразы.") : tr("Нужны слово и перевод."); return; }
     const fields = { front, back, note: $("#cn").value.trim() || null };
     if (!isFix) Object.assign(fields, { ipa: $("#ci").value.trim() || null, example: $("#ce").value.trim() || null, kind: kindSel.value });
     const kind = isFix ? "fix" : fields.kind;
     const dup = DB.cards.find(x => x.id !== (c && c.id) && x.kind === kind && x.front.toLowerCase() === front.toLowerCase());
-    if (dup) { $("#aimsg").innerHTML = `Такая карточка уже есть: <button class="linkbtn" onclick="openCardSheet('${dup.id}')">открыть</button>`; return; }
+    if (dup) { $("#aimsg").innerHTML = `${tr("Такая карточка уже есть:")} <button class="linkbtn" onclick="openCardSheet('${dup.id}')">${tr("открыть")}</button>`; return; }
     if (c) {
       Object.assign(c, fields);
       DB.outbox.push({ t: "card_update", id: c.id, fields });
-      toast("Сохранено");
+      toast(tr("Сохранено"));
     } else {
       const row = Object.assign({ id: uuid(), source: "manual", state: 0, step: 0, ease: 2.5, interval_days: 0, due: new Date().toISOString(), reps: 0, lapses: 0, top: false, suspended: false, tags: [], created_at: new Date().toISOString() }, fields);
       DB.cards.push(row);
       const { created_at, ...send } = row;
       DB.outbox.push({ t: "card_insert", row: send });
-      toast("Добавлено в повторение");
+      toast(tr("Добавлено в повторение"));
     }
     persist("cards", "outbox"); closeSheet(); render(); queueSync(500);
   };
   if (c) {
     $("#csay").onclick = () => speak(c.kind === "fix" ? strip(c.back) : c.front);
     $("#csusp").onclick = () => { c.suspended = !c.suspended; DB.outbox.push({ t: "card_update", id: c.id, fields: { suspended: c.suspended } }); persist("cards", "outbox"); closeSheet(); render(); queueSync(500); };
-    $("#creset").onclick = () => { const f = { state: 0, step: 0, ease: 2.5, interval_days: 0, due: new Date().toISOString(), reps: 0, lapses: 0 }; Object.assign(c, f); DB.outbox.push({ t: "card_update", id: c.id, fields: f }); persist("cards", "outbox"); toast("Карточка снова новая"); closeSheet(); render(); queueSync(500); };
+    $("#creset").onclick = () => { const f = { state: 0, step: 0, ease: 2.5, interval_days: 0, due: new Date().toISOString(), reps: 0, lapses: 0 }; Object.assign(c, f); DB.outbox.push({ t: "card_update", id: c.id, fields: f }); persist("cards", "outbox"); toast(tr("Карточка снова новая")); closeSheet(); render(); queueSync(500); };
     $("#cdel").onclick = () => {
-      $("#cconfirm").innerHTML = `<div class="fb bad"><div>Удалить карточку вместе с историей повторений?</div><div class="row"><button class="btn danger" id="cdy">Удалить</button><button class="btn ghost" id="cdn">Отмена</button></div></div>`;
+      $("#cconfirm").innerHTML = `<div class="fb bad"><div>${tr("Удалить карточку вместе с историей повторений?")}</div><div class="row"><button class="btn danger" id="cdy">${tr("Удалить")}</button><button class="btn ghost" id="cdn">${tr("Отмена")}</button></div></div>`;
       $("#cdn").onclick = () => $("#cconfirm").innerHTML = "";
       $("#cdy").onclick = () => { DB.cards = DB.cards.filter(x => x.id !== c.id); DB.outbox.push({ t: "card_delete", id: c.id }); if (SES) SES.queue = SES.queue.filter(x => x !== c.id); persist("cards", "outbox"); closeSheet(); render(); queueSync(500); };
     };
@@ -1019,9 +1065,9 @@ const fmtClock = s => `${pad(Math.floor(s / 60))}:${pad(s % 60)}`;
 const callMins = c => c.duration_sec ? Math.max(1, Math.round(c.duration_sec / 60)) : 0;
 function lastCallLine() {
   const c = (DB.calls || [])[0];
-  if (!c) return "10–15 минут разговора по теме урока. Ошибки разберем в конце.";
+  if (!c) return tr("10–15 минут разговора по теме урока. Ошибки разберем в конце.");
   const n = (c.mistakes || []).length;
-  return `Последний: ${fmtDate(new Date(c.started_at || c.created_at))}${callMins(c) ? `, ${callMins(c)} мин` : ""}${c.status === "done" ? `, ${n} ${plural(n, "ошибка", "ошибки", "ошибок")}` : ", ждет разбора"}`;
+  return `${tr("Последний: {0}{1}{2}", fmtDate(new Date(c.started_at || c.created_at)), callMins(c) ? `${tr(", {0} мин", callMins(c))}` : "", c.status === "done" ? `, ${n} ${plural(n, "ошибка", "ошибки", "ошибок")}` : tr(", ждет разбора"))}`;
 }
 function callPreview() {
   const l = DB.lessons[0], eod = endOfToday();
@@ -1034,17 +1080,17 @@ function callPreview() {
 async function startCall() {
   if (CALL) return;
   CALL_ERR = "";
-  if (!navigator.onLine) { CALL_ERR = "Нет интернета. Для звонка нужна связь."; return render(); }
+  if (!navigator.onLine) { CALL_ERR = tr("Нет интернета. Для звонка нужна связь."); return render(); }
   CALL = { phase: "connecting", lines: [], mode: "listening", t0: null, convId: null };
   render();
   const fail = msg => { cleanupCall(); CALL = null; CALL_ERR = msg; if (VIEW === "call") render(); };
   try {
     try { const st = await navigator.mediaDevices.getUserMedia({ audio: true }); st.getTracks().forEach(t => t.stop()); }
-    catch (e) { return fail(e && e.name === "NotFoundError" ? "Микрофон не найден. Подключите микрофон и попробуйте снова." : "Нет доступа к микрофону. Разрешите микрофон для этого сайта в настройках браузера и позвоните еще раз."); }
+    catch (e) { return fail(e && e.name === "NotFoundError" ? tr("Микрофон не найден. Подключите микрофон и попробуйте снова.") : tr("Нет доступа к микрофону. Разрешите микрофон для этого сайта в настройках браузера и позвоните еще раз.")); }
     if (!CALL) return;
     const [EL, start] = await Promise.all([loadEleven(), sb.functions.invoke("en-call-start", { body: {} })]);
     if (!CALL) return;
-    if (start.error || !start.data || !start.data.signed_url) return fail("Не удалось начать звонок: сервер не ответил. Попробуйте еще раз через минуту.");
+    if (start.error || !start.data || !start.data.signed_url) return fail(tr("Не удалось начать звонок: сервер не ответил. Попробуйте еще раз через минуту."));
     const conv = await EL.Conversation.startSession({
       signedUrl: start.data.signed_url,
       connectionType: "websocket",
@@ -1063,7 +1109,7 @@ async function startCall() {
     if (VIEW === "call") render();
   } catch (e) {
     console.warn("call start", e);
-    fail("Не удалось подключиться к репетитору. Проверьте интернет и попробуйте снова.");
+    fail(tr("Не удалось подключиться к репетитору. Проверьте интернет и попробуйте снова."));
   }
 }
 function cleanupCall() {
@@ -1082,12 +1128,12 @@ async function endCall() {
 }
 async function finishCall() {
   if (!CALL || CALL.phase === "reviewing" || CALL.phase === "connecting" && !CALL.conv) {
-    if (CALL && CALL.phase === "connecting") { cleanupCall(); CALL = null; CALL_ERR = "Связь с репетитором прервалась. Попробуйте позвонить еще раз."; if (VIEW === "call") render(); }
+    if (CALL && CALL.phase === "connecting") { cleanupCall(); CALL = null; CALL_ERR = tr("Связь с репетитором прервалась. Попробуйте позвонить еще раз."); if (VIEW === "call") render(); }
     return;
   }
   cleanupCall();
   const convId = CALL.convId;
-  if (!convId) { CALL = null; CALL_ERR = "Звонок прервался до начала разговора."; if (VIEW === "call") render(); return; }
+  if (!convId) { CALL = null; CALL_ERR = tr("Звонок прервался до начала разговора."); if (VIEW === "call") render(); return; }
   CALL.phase = "reviewing"; CALL.secs = CALL.t0 ? Math.round((Date.now() - CALL.t0) / 1000) : 0;
   if (VIEW === "call") render();
   const r = await reviewCall(convId);
@@ -1105,17 +1151,17 @@ async function reviewCall(convId, force = false) {
       await sync({ force: true });
       return d;
     }
-    if (d && d.error === "conversation_not_found") { LS.set("pendingCall", null); return { err: "Этот звонок не найден у ElevenLabs, разбирать нечего." }; }
-    return { err: "Разбор не удался. Запись звонка сохранилась, разбор можно запустить еще раз." };
+    if (d && d.error === "conversation_not_found") { LS.set("pendingCall", null); return { err: tr("Этот звонок не найден у ElevenLabs, разбирать нечего.") }; }
+    return { err: tr("Разбор не удался. Запись звонка сохранилась, разбор можно запустить еще раз.") };
   } catch (e) {
-    return { err: "Нет связи с сервером. Разбор можно запустить еще раз позже." };
+    return { err: tr("Нет связи с сервером. Разбор можно запустить еще раз позже.") };
   }
 }
 function callStateText() {
   if (!CALL) return "";
-  if (CALL.phase === "connecting") return "Подключаемся…";
-  if (CALL.phase === "reviewing") return "Разбираем звонок…";
-  return CALL.mode === "speaking" ? "Дэвид говорит" : "Говорите, Дэвид слушает";
+  if (CALL.phase === "connecting") return tr("Подключаемся…");
+  if (CALL.phase === "reviewing") return tr("Разбираем звонок…");
+  return CALL.mode === "speaking" ? tr("Дэвид говорит") : tr("Говорите, Дэвид слушает");
 }
 function paintCall() {
   if (!CALL || VIEW !== "call" || PARAM) return;
@@ -1135,15 +1181,15 @@ function renderCall() {
     const reviewing = CALL.phase === "reviewing";
     $("#main").innerHTML = `
       <div class="callwrap">
-        <div class="eyebrow">Звонок репетитору</div>
+        <div class="eyebrow">${tr("Звонок репетитору")}</div>
         <div class="orb wait" id="corb" aria-hidden="true"></div>
         <div class="cstate" id="cstate" aria-live="polite"></div>
         <div class="ctimer" id="ctimer"></div>
         <div class="clines" id="clines" aria-live="polite"></div>
         ${reviewing
-          ? `<p class="muted" style="font-size:14px;max-width:360px">Ищем ошибки, собираем формулы и новые слова. Обычно это занимает до минуты.</p>`
-          : `<button class="btn big endcall" id="cend">${CALL.phase === "connecting" ? "Отменить" : "Завершить звонок"}</button>
-             <p class="muted" style="font-size:13px;max-width:360px">Звонок закончится сам через 15 минут. Разбор появится здесь сразу после звонка.</p>`}
+          ? `<p class="muted" style="font-size:14px;max-width:360px">${tr("Ищем ошибки, собираем формулы и новые слова. Обычно это занимает до минуты.")}</p>`
+          : `<button class="btn big endcall" id="cend">${CALL.phase === "connecting" ? tr("Отменить") : tr("Завершить звонок")}</button>
+             <p class="muted" style="font-size:13px;max-width:360px">${tr("Звонок закончится сам через 15 минут. Разбор появится здесь сразу после звонка.")}</p>`}
       </div>`;
     const b = $("#cend"); if (b) b.onclick = () => { b.disabled = true; endCall(); };
     paintCall();
@@ -1153,28 +1199,28 @@ function renderCall() {
   const calls = DB.calls || [];
   const pendingKnown = pend && calls.some(c => c.conversation_id === pend.id);
   $("#main").innerHTML = `
-    ${topbar("Звонок")}
+    ${topbar(tr("Звонок"))}
     <div class="stack">
-      ${pend && !pendingKnown ? `<div class="fb"><div>Прошлый звонок еще не разобран.</div><div class="row"><button class="btn primary" id="cpend">Разобрать</button><button class="btn ghost" id="cpendx">Не нужно</button></div></div>` : ""}
+      ${pend && !pendingKnown ? `<div class="fb"><div>${tr("Прошлый звонок еще не разобран.")}</div><div class="row"><button class="btn primary" id="cpend">${tr("Разобрать")}</button><button class="btn ghost" id="cpendx">${tr("Не нужно")}</button></div></div>` : ""}
       <div class="panel stack">
-        <div class="eyebrow">О чем поговорим</div>
-        ${pv.focus.length ? `<ul style="margin:0;padding-left:20px">${pv.focus.map(f => `<li>${esc(f)}</li>`).join("")}</ul>` : `<div class="muted">Свободный разговор о работе, путешествиях и семье.</div>`}
-        ${pv.words.length ? `<div><div class="lbl2" style="font-size:13px;color:var(--muted);margin-bottom:6px">Слова, которые репетитор вставит в разговор</div><div class="row" style="flex-wrap:wrap;gap:6px">${pv.words.map(w => `<span class="chip grey">${esc(w)}</span>`).join("")}</div></div>` : ""}
-        <p class="muted" style="font-size:14px;margin:0">10–15 минут на английском. Репетитор Дэвид не перебивает и не исправляет по ходу, можно спокойно ошибаться. В конце он разберет 2–3 ошибки и попросит повторить правильно. Свою тему можно назвать в начале звонка.</p>
-        <button class="btn primary big" id="cgo">☎ Позвонить</button>
+        <div class="eyebrow">${tr("О чем поговорим")}</div>
+        ${pv.focus.length ? `<ul style="margin:0;padding-left:20px">${pv.focus.map(f => `<li>${esc(f)}</li>`).join("")}</ul>` : `<div class="muted">${tr("Свободный разговор о работе, путешествиях и семье.")}</div>`}
+        ${pv.words.length ? `<div><div class="lbl2" style="font-size:13px;color:var(--muted);margin-bottom:6px">${tr("Слова, которые репетитор вставит в разговор")}</div><div class="row" style="flex-wrap:wrap;gap:6px">${pv.words.map(w => `<span class="chip grey">${esc(w)}</span>`).join("")}</div></div>` : ""}
+        <p class="muted" style="font-size:14px;margin:0">${tr("10–15 минут на английском. Репетитор Дэвид не перебивает и не исправляет по ходу, можно спокойно ошибаться. В конце он разберет 2–3 ошибки и попросит повторить правильно. Свою тему можно назвать в начале звонка.")}</p>
+        <button class="btn primary big" id="cgo">${tr("☎ Позвонить")}</button>
         <div class="err" id="cerr">${esc(CALL_ERR)}</div>
       </div>
-      ${calls.length ? `<h2>Прошлые звонки</h2><div class="list">${calls.slice(0, 20).map(c => `
+      ${calls.length ? `<h2>${tr("Прошлые звонки")}</h2><div class="list">${calls.slice(0, 20).map(c => `
         <a class="item" href="#call-${c.id}" style="text-decoration:none;color:inherit">
-          <div class="f">${esc(c.topic || "Звонок")}</div>
-          <div class="b">${fmtDate(new Date(c.started_at || c.created_at))}${callMins(c) ? ` · ${callMins(c)} мин` : ""}${c.status === "done" ? ` · ${(c.mistakes || []).length} ${plural((c.mistakes || []).length, "ошибка", "ошибки", "ошибок")}` : ""}</div>
-          <div class="s">${c.status === "done" ? "" : `<span class="chip pen">не разобран</span>`}</div>
+          <div class="f">${esc(c.topic || tr("Звонок"))}</div>
+          <div class="b">${fmtDate(new Date(c.started_at || c.created_at))}${callMins(c) ? ` ${tr("· {0} мин", callMins(c))}` : ""}${c.status === "done" ? ` · ${(c.mistakes || []).length} ${plural((c.mistakes || []).length, "ошибка", "ошибки", "ошибок")}` : ""}</div>
+          <div class="s">${c.status === "done" ? "" : `<span class="chip pen">${tr("не разобран")}</span>`}</div>
         </a>`).join("")}</div>` : ""}
     </div>`;
   $("#cgo").onclick = startCall;
   const cp = $("#cpend");
   if (cp) {
-    cp.onclick = async () => { cp.disabled = true; cp.textContent = "Разбираем…"; const r = await reviewCall(pend.id); if (r.call_id) location.hash = "#call-" + r.call_id; else { CALL_ERR = r.err; render(); } };
+    cp.onclick = async () => { cp.disabled = true; cp.textContent = tr("Разбираем…"); const r = await reviewCall(pend.id); if (r.call_id) location.hash = "#call-" + r.call_id; else { CALL_ERR = r.err; render(); } };
     $("#cpendx").onclick = () => { LS.set("pendingCall", null); render(); };
   }
 }
@@ -1188,68 +1234,224 @@ async function loadCall(id) {
 function renderCallResult(id) {
   const c = (DB.calls || []).find(x => x.id === id);
   if (!c) {
-    $("#main").innerHTML = `${topbar("Итог звонка")}<div class="panel muted" id="cload">Загружаем звонок…</div>`;
-    loadCall(id).then(d => { if (VIEW !== "call" || PARAM !== id) return; if (d) render(); else { const el = $("#cload"); if (el) el.textContent = "Звонок не найден."; } });
+    $("#main").innerHTML = `${topbar(tr("Итог звонка"))}<div class="panel muted" id="cload">${tr("Загружаем звонок…")}</div>`;
+    loadCall(id).then(d => { if (VIEW !== "call" || PARAM !== id) return; if (d) render(); else { const el = $("#cload"); if (el) el.textContent = tr("Звонок не найден."); } });
     return;
   }
   const mist = c.mistakes || [], words = c.words || [], mins = callMins(c);
   const inDict = w => DB.cards.some(x => x.kind !== "fix" && x.front.toLowerCase() === String(w.front).toLowerCase());
   $("#main").innerHTML = `
-    ${topbar("Итог звонка", `<button class="iconbtn" aria-label="Ко всем звонкам" onclick="location.hash='#call'">←</button>`)}
+    ${topbar(tr("Итог звонка"), `<button class="iconbtn" aria-label="${tr("Ко всем звонкам")}" onclick="location.hash='#call'">←</button>`)}
     <div class="stack">
       <div class="panel stack">
-        <div class="eyebrow">${fmtDate(new Date(c.started_at || c.created_at))}${mins ? ` · ${mins} мин` : ""}</div>
+        <div class="eyebrow">${fmtDate(new Date(c.started_at || c.created_at))}${mins ? ` ${tr("· {0} мин", mins)}` : ""}</div>
         ${c.topic ? `<div style="font-weight:700;font-size:18px">${esc(c.topic)}</div>` : ""}
         ${c.summary ? `<p style="margin:0">${esc(c.summary)}</p>` : ""}
-        ${c.duration_sec >= 300 ? `<div><span class="chip ok">День засчитан: +${CALL_POINTS} к цели</span></div>` : c.duration_sec ? `<div class="muted" style="font-size:13px">Звонок короче 5 минут в дневную цель не идет.</div>` : ""}
-        ${c.status !== "done" ? `<div class="fb"><div>${c.status === "failed" ? "ElevenLabs не смог обработать звонок." : "Разбор еще не готов."}</div><div class="row"><button class="btn primary" id="crev">Разобрать заново</button></div><div class="err" id="crevmsg"></div></div>` : ""}
+        ${c.duration_sec >= 300 ? `<div><span class="chip ok">${tr("День засчитан: +{0} к цели", CALL_POINTS)}</span></div>` : c.duration_sec ? `<div class="muted" style="font-size:13px">${tr("Звонок короче 5 минут в дневную цель не идет.")}</div>` : ""}
+        ${c.status !== "done" ? `<div class="fb"><div>${c.status === "failed" ? tr("ElevenLabs не смог обработать звонок.") : tr("Разбор еще не готов.")}</div><div class="row"><button class="btn primary" id="crev">${tr("Разобрать заново")}</button></div><div class="err" id="crevmsg"></div></div>` : ""}
       </div>
-      ${mist.length ? `<h2>Ошибки · ${mist.length}</h2>
-        <p class="muted" style="font-size:14px;margin:-6px 0 0">Уже добавлены в повторение: на вкладке «Слова» они в фильтре «Ошибки».</p>
+      ${mist.length ? `<h2>${tr("Ошибки · {0}", mist.length)}</h2>
+        <p class="muted" style="font-size:14px;margin:-6px 0 0">${tr("Уже добавлены в повторение: на вкладке «Слова» они в фильтре «Ошибки».")}</p>
         ${mist.map(m => `<div class="panel mist">
           <div class="row" style="gap:6px">${m.type ? `<span class="chip">${esc(m.type)}</span>` : ""}</div>
           ${m.rule ? `<div class="rule">${esc(m.rule)}</div>` : ""}
           ${analysisHTML(m.analysis || {}, m.q, m.show, m.u ? "Unit " + m.u : "")}
         </div>`).join("")}`
-      : c.status === "done" ? `<div class="panel muted">Ошибок для разбора нет.</div>` : ""}
-      ${words.length ? `<h2>Слова со звонка</h2><div class="list">${words.map((w, i) => `
+      : c.status === "done" ? `<div class="panel muted">${tr("Ошибок для разбора нет.")}</div>` : ""}
+      ${words.length ? `<h2>${tr("Слова со звонка")}</h2><div class="list">${words.map((w, i) => `
         <div class="item wordrow">
           <div class="f">${esc(w.front)}${w.ipa ? ` <span class="muted mono" style="font-weight:400;font-size:13px">${esc(w.ipa)}</span>` : ""}</div>
           <div class="b">${esc(w.back)}</div>
           ${w.example ? `<div class="e">${esc(w.example)}</div>` : ""}
-          <div class="s">${inDict(w) ? `<span class="chip grey">в словаре</span>` : `<button class="btn" data-addw="${i}">В повторение</button>`}</div>
+          <div class="s">${inDict(w) ? `<span class="chip grey">${tr("в словаре")}</span>` : `<button class="btn" data-addw="${i}">${tr("В повторение")}</button>`}</div>
         </div>`).join("")}</div>` : ""}
-      <button class="btn ghost" id="ctr">Показать расшифровку</button>
+      <button class="btn ghost" id="ctr">${tr("Показать расшифровку")}</button>
       <div id="ctrbox"></div>
-      <button class="btn primary big" onclick="location.hash='#call'">☎ Позвонить еще раз</button>
+      <button class="btn primary big" onclick="location.hash='#call'">${tr("☎ Позвонить еще раз")}</button>
     </div>`;
   document.querySelectorAll("[data-addw]").forEach(b => b.onclick = () => addCallWord(c, +b.dataset.addw));
   const rv = $("#crev");
   if (rv) rv.onclick = async () => {
-    rv.disabled = true; rv.textContent = "Разбираем…";
+    rv.disabled = true; rv.textContent = tr("Разбираем…");
     const r = await reviewCall(c.conversation_id, c.status === "done");
     if (r.call_id) { await loadCall(r.call_id); render(); }
-    else { rv.disabled = false; rv.textContent = "Разобрать заново"; $("#crevmsg").textContent = r.err; }
+    else { rv.disabled = false; rv.textContent = tr("Разобрать заново"); $("#crevmsg").textContent = r.err; }
   };
   $("#ctr").onclick = async () => {
-    const box = $("#ctrbox"), btn = $("#ctr"); btn.disabled = true; btn.textContent = "Загружаем…";
+    const box = $("#ctrbox"), btn = $("#ctr"); btn.disabled = true; btn.textContent = tr("Загружаем…");
     const { data, error } = await sb.from("en_calls").select("transcript").eq("id", c.id).maybeSingle();
     btn.remove();
     const t = (!error && data && data.transcript) || [];
-    box.innerHTML = t.length ? `<div class="panel">${t.map(x => `<p class="tline"><b>${x.role === "user" ? "Вы" : "Дэвид"}</b>${esc(x.message)}</p>`).join("")}</div>` : `<div class="panel muted">Расшифровки нет.</div>`;
+    box.innerHTML = t.length ? `<div class="panel">${t.map(x => `<p class="tline"><b>${x.role === "user" ? tr("Вы") : tr("Дэвид")}</b>${esc(x.message)}</p>`).join("")}</div>` : `<div class="panel muted">${tr("Расшифровки нет.")}</div>`;
   };
 }
 function addCallWord(call, i) {
   const w = (call.words || [])[i]; if (!w) return;
   const front = String(w.front).trim();
-  if (DB.cards.some(x => x.kind !== "fix" && x.front.toLowerCase() === front.toLowerCase())) { toast("Такое слово уже есть в словаре"); return render(); }
+  if (DB.cards.some(x => x.kind !== "fix" && x.front.toLowerCase() === front.toLowerCase())) { toast(tr("Такое слово уже есть в словаре")); return render(); }
   const row = { id: uuid(), source: "call", call_id: call.id, kind: /\s/.test(front) ? "phrase" : "word", front, back: String(w.back || "").trim() || "—",
     ipa: w.ipa || null, example: w.example || null, note: null, state: 0, step: 0, ease: 2.5, interval_days: 0, due: new Date().toISOString(),
     reps: 0, lapses: 0, top: false, suspended: false, tags: [], created_at: new Date().toISOString() };
   DB.cards.push(row);
   const { created_at, ...send } = row;
   DB.outbox.push({ t: "card_insert", row: send });
-  persist("cards", "outbox"); toast("Добавлено в повторение"); render(); queueSync(500);
+  persist("cards", "outbox"); toast(tr("Добавлено в повторение")); render(); queueSync(500);
+}
+
+/* ================= READING ================= */
+const LEVELS = ["A1", "A2", "B1"];
+const TOPICS = () => [["all", tr("Все")], ["ai", "AI"], ["robots", tr("Роботы")], ["vr", "VR"], ["tech", tr("Технологии")]];
+const FEED_EVERY = 6 * 3600e3;
+let RTOPIC = "all", RSHOWN = 20, FEED = { busy: false, err: "" };
+const ADAPT = {};                          // "id:level" -> "busy" | error text
+const articleById = id => DB.articles.find(a => a.id === id);
+const topicName = k => (TOPICS().find(x => x[0] === k) || [])[1] || k;
+async function readApi(body) {
+  try {
+    const { data, error } = await sb.functions.invoke("en-read", { body });
+    if (!error) return data;
+    let d = null; try { d = await error.context.json(); } catch (e) {}
+    return { error: (d && d.error) || "network" };
+  } catch (e) { return { error: "network" }; }
+}
+async function loadArticles() {
+  const { data, error } = await sb.from("en_articles").select("id,url,source,topic,title,simple_title,versions,read_at,published_at")
+    .eq("hidden", false).order("published_at", { ascending: false }).limit(80);
+  if (error) throw error;
+  DB.articles = data; persist("articles");
+}
+async function refreshFeed() {
+  if (FEED.busy) return;
+  if (!navigator.onLine) { FEED.err = tr("Нет сети. Новые новости появятся, когда будет интернет."); if (VIEW === "read") render(); return; }
+  FEED = { busy: true, err: "" }; if (VIEW === "read" && !PARAM) render();
+  const r = await readApi({ action: "feed" });
+  if (r.error) FEED.err = tr("Не удалось загрузить новости. Попробуйте еще раз.");
+  else { LS.set("feedAt", Date.now()); try { await loadArticles(); } catch (e) { FEED.err = tr("Не удалось загрузить новости. Попробуйте еще раз."); } }
+  FEED.busy = false; if (VIEW === "read" && !PARAM) render();
+}
+function renderRead() {
+  if (PARAM) return renderArticle(PARAM);
+  if (!FEED.busy && !FEED.err && navigator.onLine && Date.now() - LS.get("feedAt", 0) > FEED_EVERY) setTimeout(refreshFeed, 0);
+  const list = DB.articles.filter(a => RTOPIC === "all" || a.topic === RTOPIC);
+  $("#main").innerHTML = `${topbar(tr("Чтение"), `<button class="iconbtn" id="rfr" aria-label="${tr("Обновить новости")}" ${FEED.busy ? "disabled" : ""}>↻</button>`)}
+    <div class="stack">
+      <p class="muted" style="margin:0">${tr("Свежие новости простым английским. Незнакомое слово можно нажать: AI объяснит его на примере из жизни.")}</p>
+      <div class="field"><span class="lbl">${tr("Уровень текста")}</span><div class="segs">${LEVELS.map(l => `<button aria-pressed="${SET.level === l}" aria-selected="${SET.level === l}" data-lv="${l}">${l}</button>`).join("")}</div></div>
+      <div class="filters">${TOPICS().map(([k, n]) => `<button data-f="${k}" aria-pressed="${RTOPIC === k}">${n}</button>`).join("")}</div>
+      ${FEED.busy ? `<div class="panel muted" role="status">${tr("Собираем свежие новости…")}</div>` : ""}
+      ${FEED.err ? `<div class="fb bad" role="alert"><div>${FEED.err}</div></div>` : ""}
+      ${list.length ? `<div class="list">${list.slice(0, RSHOWN).map(a => `<a class="item news" href="#read-${a.id}">
+          <span class="f">${esc((a.versions[SET.level] || {}).title || a.simple_title || a.title)}</span>
+          <span class="b">${topicName(a.topic)} · ${esc(a.source)} · ${fmtDate(new Date(a.published_at))}</span>
+          <span class="s">${a.read_at ? `<span class="chip ok">${tr("прочитано")}</span>` : `<span class="muted">›</span>`}</span></a>`).join("")}</div>`
+        : FEED.busy ? "" : `<div class="panel muted">${tr("Новостей пока нет. Нажмите кнопку обновления вверху.")}</div>`}
+      ${list.length > RSHOWN ? `<button class="btn" id="rmore">${tr("Показать еще")}</button>` : ""}
+    </div>`;
+  $("#rfr").onclick = refreshFeed;
+  document.querySelectorAll("[data-lv]").forEach(b => b.onclick = () => { SET.level = b.dataset.lv; saveSettings(); render(); });
+  document.querySelectorAll(".filters button").forEach(b => b.onclick = () => { RTOPIC = b.dataset.f; RSHOWN = 20; render(); });
+  const m = $("#rmore"); if (m) m.onclick = () => { RSHOWN += 20; render(); };
+}
+async function adaptArticle(id, lv) {
+  const k = id + ":" + lv; if (ADAPT[k] === "busy") return;
+  const show = () => { if (VIEW === "read" && PARAM === id && SET.level === lv) render(); };
+  if (!navigator.onLine) { ADAPT[k] = tr("Нет сети. Эту новость можно открыть, когда будет интернет."); return show(); }
+  ADAPT[k] = "busy"; show();
+  const r = await readApi({ action: "adapt", id, level: lv });
+  if (r.article) {
+    delete ADAPT[k]; const a = articleById(id);
+    if (a) { a.versions = r.article.versions; persist("articles"); }
+  } else ADAPT[k] = r.error === "no_text" ? tr("Сайт не отдал текст этой новости. Выберите другую.") : tr("Не получилось подготовить текст. Попробуйте еще раз.");
+  show();
+}
+// Every word becomes tappable; words already in the dictionary get a quiet underline.
+function tappable(par, known) {
+  return par.split(/(?<=[.!?]["”’]?)\s+(?=["“‘]?[A-Z0-9])/).map(s => `<span class="snt">${s.split(/([A-Za-z]+(?:['’-][A-Za-z]+)*)/).map((x, i) => i % 2 ? `<span class="w${known.has(x.toLowerCase()) ? " known" : ""}">${esc(x)}</span>` : esc(x)).join("")}</span>`).join(" ");
+}
+function knownWords() {
+  const s = new Set();
+  DB.cards.forEach(c => { if (c.kind === "word") c.front.toLowerCase().split(/\s*[–—,/]\s*/).forEach(x => s.add(x.replace(/^to /, "").trim())); });
+  return s;
+}
+function renderArticle(id) {
+  const a = articleById(id), back = `<button class="linkbtn" onclick="location.hash='#read'">${tr("← Чтение")}</button>`;
+  if (!a) { $("#main").innerHTML = `${topbar(tr("Чтение"))}<div class="panel stack"><div class="muted">${tr("Новость не найдена. Возможно, данные еще синхронизируются.")}</div><div>${back}</div></div>`; return; }
+  const lv = SET.level, v = a.versions[lv], st = ADAPT[id + ":" + lv];
+  if (!v && !st) { setTimeout(() => adaptArticle(id, lv), 0); }
+  const known = v ? knownWords() : null;
+  $("#main").innerHTML = `
+    <div class="topbar"><div>${back}<h1 class="arth">${esc(v ? v.title : a.simple_title || a.title)}</h1>
+      <div class="muted" style="font-size:14px">${topicName(a.topic)} · ${esc(a.source)} · ${fmtDate(new Date(a.published_at))}</div>
+      <button class="sync" id="syncBtn" onclick="sync({force:true})"><i></i></button></div></div>
+    <div class="stack">
+      <div class="segs" aria-label="${tr("Уровень текста")}">${LEVELS.map(l => `<button aria-pressed="${lv === l}" aria-selected="${lv === l}" data-lv="${l}">${l}</button>`).join("")}</div>
+      ${v ? `<div class="panel"><div class="art" id="art" lang="en">${v.paragraphs.map(p => `<p>${tappable(p, known)}</p>`).join("")}</div></div>
+        <p class="muted" style="font-size:13px;margin:0">${tr("Нажмите на любое слово. Подчеркнутые слова уже есть в словаре.")}</p>
+        <div class="row"><button class="btn" id="alis">${tr("▶ Слушать текст")}</button><button class="btn ${a.read_at ? "" : "primary"}" id="adone">${a.read_at ? tr("Отметить непрочитанной") : tr("Прочитано")}</button></div>`
+      : st && st !== "busy" ? `<div class="fb bad" role="alert"><div>${st}</div><div class="row"><button class="btn primary" id="aretry">${tr("Повторить")}</button></div></div>`
+      : `<div class="panel stack" role="status"><div class="muted">${tr("Пересказываем новость на уровне {0}. Обычно это занимает несколько секунд.", lv)}</div><div class="skel"></div><div class="skel"></div><div class="skel" style="width:60%"></div></div>`}
+      <p class="muted" style="font-size:13px;margin:0">${tr("Это короткий пересказ, сделанный AI.")} <a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">${tr("Оригинал: {0}", esc(a.source))}</a></p>
+    </div>`;
+  document.querySelectorAll("[data-lv]").forEach(b => b.onclick = () => { speechSynthesis.cancel(); SET.level = b.dataset.lv; saveSettings(); render(); });
+  const rt = $("#aretry"); if (rt) rt.onclick = () => adaptArticle(id, lv);
+  if (!v) return;
+  $("#art").onclick = e => { const w = e.target.closest(".w"); if (w) openExplain(w.textContent, w.closest(".snt").textContent, w); };
+  $("#alis").onclick = () => { if (speechSynthesis.speaking) speechSynthesis.cancel(); else speak(v.paragraphs.join(" ")); };
+  $("#adone").onclick = async () => {
+    const was = a.read_at; a.read_at = was ? null : new Date().toISOString(); persist("articles"); render();
+    const { error } = await sb.from("en_articles").update({ read_at: a.read_at }).eq("id", id);
+    if (error) { a.read_at = was; persist("articles"); render(); toast(tr("Не удалось сохранить. Проверьте интернет.")); }
+  };
+}
+let XREQ = 0;
+async function openExplain(word, sentence, el) {
+  const key = word.toLowerCase() + "|" + sentence, cache = LS.get("explain", []);
+  const hit = cache.find(x => x.k === key);
+  const req = ++XREQ, tried = hit ? [hit.d.analogy] : [];
+  document.querySelectorAll(".w.on").forEach(x => x.classList.remove("on")); if (el) el.classList.add("on");
+  $("#sheetRoot").innerHTML = `<div class="sheet-bg" id="sbg"><div class="sheet" role="dialog" aria-modal="true" aria-label="${tr("Объяснение слова")}"><div class="grab"></div><div id="xbody" class="stack"></div></div></div>`;
+  const close = () => { XREQ++; closeSheet(); if (el) el.classList.remove("on"); };
+  $("#sbg").onclick = e => { if (e.target.id === "sbg") close(); };
+  const alive = () => req === XREQ && $("#xbody");
+  const head = d => `<div class="row" style="flex-wrap:nowrap">${d && d.emoji ? `<span class="xemo" aria-hidden="true">${esc(d.emoji)}</span>` : ""}<div><h2>${esc(d ? d.front : word)}</h2>${d && d.ipa ? `<div class="ipa">${esc(d.ipa)}</div>` : ""}</div><span class="spacer"></span><button class="iconbtn" aria-label="${tr("Слушать")}" id="xs">▶</button><button class="iconbtn" aria-label="${tr("Закрыть")}" id="xx">✕</button></div>`;
+  const bindHead = d => { $("#xx").onclick = close; $("#xs").onclick = () => speak(d ? d.front : word); };
+  const paint = d => {
+    if (!alive()) return;
+    const ru = SET.explainRu, inDict = DB.cards.some(c => c.kind !== "fix" && c.front.toLowerCase() === d.front.toLowerCase());
+    $("#xbody").innerHTML = `${head(d)}
+      <div class="xmean" lang="${ru ? "ru" : "en"}">${esc(ru ? d.meaning_ru : d.meaning)}</div>
+      <div class="xana" lang="${ru ? "ru" : "en"}"><div class="lbl2">${tr("Это как в жизни")}</div>${esc(ru ? d.analogy_ru : d.analogy)}</div>
+      <div><div class="lbl2">${tr("В этом тексте")}</div><span lang="${ru ? "ru" : "en"}">${esc(ru ? d.here_ru : d.here)}</span></div>
+      ${ru ? `<div class="muted">${tr("Перевод: {0}", esc(d.ru))}</div>` : ""}
+      <div class="row"><button class="btn" id="xan">${tr("Другая аналогия")}</button><button class="btn" id="xru">${ru ? tr("Объяснить по-английски") : tr("Объяснить по-русски")}</button></div>
+      <button class="btn primary big" id="xadd" ${inDict ? "disabled" : ""}>${inDict ? tr("Уже в словаре") : tr("Добавить в повторение")}</button>
+      <div class="err" id="xerr" role="alert"></div>`;
+    bindHead(d);
+    $("#xru").onclick = () => { SET.explainRu = !SET.explainRu; saveSettings(); paint(d); };
+    $("#xan").onclick = () => { $("#xan").disabled = true; $("#xan").textContent = tr("Думаем…"); load(d); };
+    $("#xadd").onclick = () => {
+      const row = { id: uuid(), source: "reading", kind: d.kind, front: d.front.trim(), back: d.ru.trim() || d.meaning, ipa: d.ipa || null, example: d.example || null,
+        note: `${d.meaning.replace(/[.\s]*$/, "")}. ${d.analogy}`, state: 0, step: 0, ease: 2.5, interval_days: 0, due: new Date().toISOString(),
+        reps: 0, lapses: 0, top: false, suspended: false, tags: [], created_at: new Date().toISOString() };
+      DB.cards.push(row); const { created_at, ...send } = row; DB.outbox.push({ t: "card_insert", row: send });
+      persist("cards", "outbox"); toast(tr("Добавлено в повторение")); updateBadge(); queueSync(500); paint(d);
+    };
+  };
+  const load = async prev => {
+    if (!prev) { $("#xbody").innerHTML = `${head(null)}<div class="muted" role="status">${tr("Подбираем простое объяснение…")}</div><div class="skel"></div><div class="skel" style="width:70%"></div>`; bindHead(null); }
+    const d = navigator.onLine ? await readApi({ action: "explain", word, sentence, avoid: prev ? tried : [] }) : { error: "network" };
+    if (!alive()) return;
+    if (d.error) {
+      const msg = tr("Не получилось объяснить слово. Проверьте интернет и попробуйте еще раз.");
+      if (prev) { paint(prev); $("#xerr").textContent = msg; return; }
+      $("#xbody").innerHTML = `${head(null)}<div class="fb bad" role="alert"><div>${msg}</div><div class="row"><button class="btn primary" id="xre">${tr("Повторить")}</button></div></div>`;
+      bindHead(null); $("#xre").onclick = () => load(null); return;
+    }
+    tried.push(d.analogy);
+    LS.set("explain", [{ k: key, d }].concat(LS.get("explain", []).filter(x => x.k !== key)).slice(0, 200));
+    paint(d);
+  };
+  if (hit) paint(hit.d); else load(null);
 }
 
 /* ================= CALENDAR ================= */
@@ -1278,42 +1480,42 @@ function renderCalendar() {
   // Selected day detail
   const sd = new Date(CAL.sel + "T12:00:00"), ss = m[CAL.sel], sf = f[CAL.sel] || 0;
   let detail;
-  if (sd > addDays(today, 1) || (CAL.sel !== tk && sd > today)) detail = sf ? `${fmtDate(sd)}: к повторению ${sf} ${plural(sf, "карточка", "карточки", "карточек")}.` : `${fmtDate(sd)}: повторений не запланировано.`;
-  else if (CAL.sel === tk) detail = `Сегодня: сделано ${ss ? ss.reviews : 0} ${plural(ss ? ss.reviews : 0, "повторение", "повторения", "повторений")} и ${ss ? ss.attempts : 0} ${plural(ss ? ss.attempts : 0, "упражнение", "упражнения", "упражнений")}; осталось ${dueCards().length} к повторению.${ss && ss.calls ? ` Звонков: ${ss.calls}.` : ""}`;
-  else detail = ss && activity(ss) ? `${fmtDate(sd)}: ${ss.reviews} ${plural(ss.reviews, "повторение", "повторения", "повторений")}${ss.new_cards ? `, из них новых ${ss.new_cards}` : ""}, ${ss.attempts} ${plural(ss.attempts, "упражнение", "упражнения", "упражнений")}${ss.calls ? `, ${ss.calls} ${plural(ss.calls, "звонок", "звонка", "звонков")}` : ""}.` : `${fmtDate(sd)}: занятий не было.`;
+  if (sd > addDays(today, 1) || (CAL.sel !== tk && sd > today)) detail = sf ? `${tr("{0}: к повторению {1} {2}.", fmtDate(sd), sf, plural(sf, "карточка", "карточки", "карточек"))}` : `${tr("{0}: повторений не запланировано.", fmtDate(sd))}`;
+  else if (CAL.sel === tk) detail = `${tr("Сегодня: сделано {0} {1} и {2} {3}; осталось {4} к повторению.{5}", ss ? ss.reviews : 0, plural(ss ? ss.reviews : 0, "повторение", "повторения", "повторений"), ss ? ss.attempts : 0, plural(ss ? ss.attempts : 0, "упражнение", "упражнения", "упражнений"), dueCards().length, ss && ss.calls ? ` ${tr("Звонков: {0}.", ss.calls)}` : "")}`;
+  else detail = ss && activity(ss) ? `${fmtDate(sd)}: ${ss.reviews} ${plural(ss.reviews, "повторение", "повторения", "повторений")}${ss.new_cards ? `${tr(", из них новых {0}", ss.new_cards)}` : ""}, ${ss.attempts} ${plural(ss.attempts, "упражнение", "упражнения", "упражнений")}${ss.calls ? `, ${ss.calls} ${plural(ss.calls, "звонок", "звонка", "звонков")}` : ""}.` : `${tr("{0}: занятий не было.", fmtDate(sd))}`;
   // Heatmap: 20 weeks ending this week
   const weeks = 20; const endW = addDays(today, 6 - ((today.getDay() + 6) % 7)); const startH = addDays(endW, -(weeks * 7) + 1);
   let heat = ""; for (let i = 0; i < weeks * 7; i++) { const d = addDays(startH, i), k = dayKey(d); heat += d > today ? `<i style="opacity:.25"></i>` : `<i class="${lvl(activity(m[k]))}" title="${fmtDate(d)}: ${activity(m[k])}"></i>`; }
   // Forecast 14 days
   const fc = []; for (let i = 0; i < 14; i++) { const d = addDays(today, i); fc.push({ d, n: f[dayKey(d)] || 0 }); }
   const maxF = Math.max(1, ...fc.map(x => x.n));
-  $("#main").innerHTML = `${topbar("Календарь")}
+  $("#main").innerHTML = `${topbar(tr("Календарь"))}
     <div class="stack">
       <div class="stats4">
-        <div class="stat"><div class="n">${cur}</div><div class="t">дней подряд сейчас</div></div>
-        <div class="stat"><div class="n">${best}</div><div class="t">лучшая серия</div></div>
-        <div class="stat"><div class="n">${d30}/30</div><div class="t">дней с занятиями за месяц</div></div>
-        <div class="stat"><div class="n">${totalReviews}</div><div class="t">повторений всего</div></div>
+        <div class="stat"><div class="n">${cur}</div><div class="t">${tr("дней подряд сейчас")}</div></div>
+        <div class="stat"><div class="n">${best}</div><div class="t">${tr("лучшая серия")}</div></div>
+        <div class="stat"><div class="n">${d30}/30</div><div class="t">${tr("дней с занятиями за месяц")}</div></div>
+        <div class="stat"><div class="n">${totalReviews}</div><div class="t">${tr("повторений всего")}</div></div>
       </div>
       <div class="panel month">
-        <div class="head"><button class="iconbtn" id="mp" aria-label="Предыдущий месяц">‹</button><h2>${MONTHS[CAL.m][0].toUpperCase() + MONTHS[CAL.m].slice(1)} ${CAL.y}</h2><button class="iconbtn" id="mn" aria-label="Следующий месяц">›</button></div>
-        <div class="mgrid">${WD.map(w => `<div class="wd">${w}</div>`).join("")}${cells}</div>
-        <p class="muted" style="font-size:13px;margin:10px 0 0">Заливка: сколько было повторений и упражнений. Пунктир с синей цифрой: сколько карточек запланировано на будущий день.</p>
+        <div class="head"><button class="iconbtn" id="mp" aria-label="${tr("Предыдущий месяц")}">‹</button><h2>${fmtMonth(first)}</h2><button class="iconbtn" id="mn" aria-label="${tr("Следующий месяц")}">›</button></div>
+        <div class="mgrid">${[0, 1, 2, 3, 4, 5, 6].map(i => `<div class="wd">${wd(i)}</div>`).join("")}${cells}</div>
+        <p class="muted" style="font-size:13px;margin:10px 0 0">${tr("Заливка: сколько было повторений и упражнений. Пунктир с синей цифрой: сколько карточек запланировано на будущий день.")}</p>
         <div class="fb" style="background:var(--accent-soft);margin-top:10px">${esc(detail)}</div>
       </div>
       <div class="panel">
-        <h2 style="margin-bottom:10px">Регулярность за 20 недель</h2>
+        <h2 style="margin-bottom:10px">${tr("Регулярность за 20 недель")}</h2>
         <div class="heat"><div class="g">${heat}</div></div>
       </div>
       <div class="panel">
-        <h2 style="margin-bottom:10px">Прогноз повторений на 2 недели</h2>
+        <h2 style="margin-bottom:10px">${tr("Прогноз повторений на 2 недели")}</h2>
         <div class="bars">${fc.map(x => `<div><span>${x.n || ""}</span><b style="height:${x.n / maxF * 100}%"></b></div>`).join("")}</div>
-        <div class="barlbl">${fc.map((x, i) => `<span>${i === 0 ? "сег" : x.d.getDate()}</span>`).join("")}</div>
+        <div class="barlbl">${fc.map((x, i) => `<span>${i === 0 ? tr("сег") : x.d.getDate()}</span>`).join("")}</div>
       </div>
       <div class="panel stack">
-        <h2>Ежедневное напоминание</h2>
-        <p class="muted" style="margin:0;font-size:14px">Файл с повторяющимся событием на 15 минут. Телефон откроет его в календаре, и напоминание будет приходить каждый день.</p>
-        <div class="row"><input type="time" id="rt" value="${esc(LS.get("remindAt", "09:00"))}" style="max-width:140px" aria-label="Время напоминания"><button class="btn primary" id="ics">Добавить в календарь</button></div>
+        <h2>${tr("Ежедневное напоминание")}</h2>
+        <p class="muted" style="margin:0;font-size:14px">${tr("Файл с повторяющимся событием на 15 минут. Телефон откроет его в календаре, и напоминание будет приходить каждый день.")}</p>
+        <div class="row"><input type="time" id="rt" value="${esc(LS.get("remindAt", "09:00"))}" style="max-width:140px" aria-label="${tr("Время напоминания")}"><button class="btn primary" id="ics">${tr("Добавить в календарь")}</button></div>
       </div>
     </div>`;
   $("#mp").onclick = () => { CAL.m--; if (CAL.m < 0) { CAL.m = 11; CAL.y--; } renderCalendar(); };
@@ -1326,12 +1528,12 @@ function renderCalendar() {
     const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//denrogov.com//english//RU", "BEGIN:VEVENT",
       `UID:english-daily-${Date.now()}@denrogov.com`, `DTSTAMP:${stamp}`,
       `DTSTART;TZID=${TZ}:${s.getFullYear()}${pad(s.getMonth() + 1)}${pad(s.getDate())}T${hh}${mm}00`,
-      "DURATION:PT15M", "RRULE:FREQ=DAILY", "SUMMARY:English: повторение карточек",
-      `DESCRIPTION:Открыть тренажер: ${location.origin}${location.pathname}`, `URL:${location.origin}${location.pathname}`,
-      "BEGIN:VALARM", "TRIGGER:PT0M", "ACTION:DISPLAY", "DESCRIPTION:English: повторение", "END:VALARM",
+      "DURATION:PT15M", "RRULE:FREQ=DAILY", tr("SUMMARY:English: повторение карточек"),
+      `${tr("DESCRIPTION:Открыть тренажер: {0}{1}", location.origin, location.pathname)}`, `URL:${location.origin}${location.pathname}`,
+      "BEGIN:VALARM", "TRIGGER:PT0M", "ACTION:DISPLAY", tr("DESCRIPTION:English: повторение"), "END:VALARM",
       "END:VEVENT", "END:VCALENDAR"].join("\r\n");
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a.download = "english-reminder.ics";
-    document.body.appendChild(a); a.click(); a.remove(); toast("Откройте файл, чтобы добавить событие");
+    document.body.appendChild(a); a.click(); a.remove(); toast(tr("Откройте файл, чтобы добавить событие"));
   };
 }
 
@@ -1340,27 +1542,28 @@ function renderSettings() {
   const pend = DB.outbox.length;
   const opt = (v, cur, n) => `<option value="${v}" ${String(v) === String(cur) ? "selected" : ""}>${n}</option>`;
   $("#main").innerHTML = `
-    <div class="topbar"><div><button class="linkbtn" onclick="location.hash='#today'">← Сегодня</button><h1 style="margin-top:6px">Настройки</h1><button class="sync" id="syncBtn" onclick="sync({force:true})"><i></i></button></div></div>
+    <div class="topbar"><div><button class="linkbtn" onclick="location.hash='#today'">${tr("← Сегодня")}</button><h1 style="margin-top:6px">${tr("Настройки")}</h1><button class="sync" id="syncBtn" onclick="sync({force:true})"><i></i></button></div></div>
     <div class="stack">
       <div class="panel stack">
-        <div class="field"><label class="lbl" for="snp">Новых карточек в день</label><select id="snp">${[5, 10, 15, 20, 30].map(v => opt(v, SET.newPerDay, v)).join("")}</select></div>
-        <div class="field"><label class="lbl" for="sg">Цель на день (повторения и упражнения)</label><select id="sg">${[10, 20, 30, 50, 80].map(v => opt(v, SET.goal, v)).join("")}</select></div>
-        <div class="field"><label class="lbl" for="sd">Направление карточек со словами</label><select id="sd">${opt("en-ru", SET.dir, "Английский → русский")}${opt("ru-en", SET.dir, "Русский → английский")}${opt("mix", SET.dir, "Вперемешку")}</select></div>
-        <div class="field"><label class="lbl" for="sr">Скорость озвучки</label><select id="sr">${[[0.7, "Медленно"], [0.9, "Чуть медленнее"], [1, "Обычно"]].map(([v, n]) => opt(v, SET.rate, n)).join("")}</select></div>
+        <div class="field"><label class="lbl" for="lng">${tr("Язык интерфейса")}</label>${langSelect("lng")}</div>
+        <div class="field"><label class="lbl" for="snp">${tr("Новых карточек в день")}</label><select id="snp">${[5, 10, 15, 20, 30].map(v => opt(v, SET.newPerDay, v)).join("")}</select></div>
+        <div class="field"><label class="lbl" for="sg">${tr("Цель на день (повторения и упражнения)")}</label><select id="sg">${[10, 20, 30, 50, 80].map(v => opt(v, SET.goal, v)).join("")}</select></div>
+        <div class="field"><label class="lbl" for="sd">${tr("Направление карточек со словами")}</label><select id="sd">${opt("en-ru", SET.dir, tr("Английский → русский"))}${opt("ru-en", SET.dir, tr("Русский → английский"))}${opt("mix", SET.dir, tr("Вперемешку"))}</select></div>
+        <div class="field"><label class="lbl" for="sr">${tr("Скорость озвучки")}</label><select id="sr">${[[0.7, tr("Медленно")], [0.9, tr("Чуть медленнее")], [1, tr("Обычно")]].map(([v, n]) => opt(v, SET.rate, n)).join("")}</select></div>
       </div>
       <div class="panel stack">
-        <div>В словаре ${DB.cards.length} ${plural(DB.cards.length, "карточка", "карточки", "карточек")}, уроков: ${DB.lessons.length}.</div>
-        <div class="muted" style="font-size:14px">${pend ? `${pend} ${plural(pend, "действие ждет", "действия ждут", "действий ждут")} отправки на сервер.` : "Все действия отправлены на сервер."}</div>
-        <div class="row"><button class="btn" onclick="sync({force:true})">Синхронизировать сейчас</button><button class="btn danger" id="lo">Выйти</button></div>
+        <div>${tr("В словаре {0} {1}, уроков: {2}.", DB.cards.length, plural(DB.cards.length, "карточка", "карточки", "карточек"), DB.lessons.length)}</div>
+        <div class="muted" style="font-size:14px">${pend ? `${tr("{0} {1} отправки на сервер.", pend, plural(pend, "действие ждет", "действия ждут", "действий ждут"))}` : tr("Все действия отправлены на сервер.")}</div>
+        <div class="row"><button class="btn" onclick="sync({force:true})">${tr("Синхронизировать сейчас")}</button><button class="btn danger" id="lo">${tr("Выйти")}</button></div>
         <div id="loc"></div>
       </div>
-      <p class="muted mono">Версия ${VERSION} · ${esc(USER?.email || "")}</p>
+      <p class="muted mono">${tr("Версия {0} · {1}", VERSION, esc(USER?.email || ""))}</p>
     </div>`;
-  const bind = (id, key, num) => $(id).onchange = e => { SET[key] = num ? +e.target.value : e.target.value; saveSettings(); updateBadge(); toast("Сохранено", 1200); };
+  const bind = (id, key, num) => $(id).onchange = e => { SET[key] = num ? +e.target.value : e.target.value; saveSettings(); updateBadge(); toast(tr("Сохранено"), 1200); };
   bind("#snp", "newPerDay", true); bind("#sg", "goal", true); bind("#sd", "dir", false); bind("#sr", "rate", true);
   $("#lo").onclick = () => {
-    $("#loc").innerHTML = pend ? `<div class="fb bad"><div>Есть неотправленные действия (${pend}). Если выйти сейчас, они пропадут.</div><div class="row"><button class="btn danger" id="loy">Все равно выйти</button><button class="btn ghost" id="lon">Отмена</button></div></div>`
-      : `<div class="fb bad"><div>Выйти из аккаунта на этом устройстве?</div><div class="row"><button class="btn danger" id="loy">Выйти</button><button class="btn ghost" id="lon">Отмена</button></div></div>`;
+    $("#loc").innerHTML = pend ? `<div class="fb bad"><div>${tr("Есть неотправленные действия ({0}). Если выйти сейчас, они пропадут.", pend)}</div><div class="row"><button class="btn danger" id="loy">${tr("Все равно выйти")}</button><button class="btn ghost" id="lon">${tr("Отмена")}</button></div></div>`
+      : `<div class="fb bad"><div>${tr("Выйти из аккаунта на этом устройстве?")}</div><div class="row"><button class="btn danger" id="loy">${tr("Выйти")}</button><button class="btn ghost" id="lon">${tr("Отмена")}</button></div></div>`;
     $("#lon").onclick = () => $("#loc").innerHTML = "";
     $("#loy").onclick = async () => { await sb.auth.signOut(); try { Object.keys(localStorage).filter(k => k.startsWith("en.")).forEach(k => localStorage.removeItem(k)); } catch (e) {} location.reload(); };
   };
@@ -1369,6 +1572,7 @@ function renderSettings() {
 /* ================= START ================= */
 if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
 sb.auth.onAuthStateChange((ev, session) => { if (ev === "SIGNED_OUT") { USER = null; } else if (session) USER = session.user; });
+applyLang();
 boot();
 </script>
 </body>
