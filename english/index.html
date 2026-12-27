@@ -266,6 +266,9 @@ label.lbl{display:block;font-size:13px;color:var(--muted);margin:0 0 6px}
 .tline b{font-weight:700;color:var(--muted);margin-right:6px}
 @media (min-width:600px){.stats4{grid-template-columns:repeat(4,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* picture cards */
+.vemo{font-size:64px;line-height:1.25;letter-spacing:4px}.vmean{font-size:20px;font-weight:600;line-height:1.4}
+.ruans{font-size:19px;color:var(--muted)}#ruBtn{justify-self:center;align-self:center;margin-top:6px}
 /* reading */
 .stack p a{color:var(--accent)}
 .art{font-size:18px;line-height:1.7}.art p{margin:0 0 14px}.art p:last-child{margin:0}
@@ -297,14 +300,14 @@ a.item.news{text-decoration:none;color:inherit}
 <div id="sheetRoot"></div>
 
 <script src="supabase-2.45.4.js"></script>
-<script src="i18n.js?v=1.4.0"></script>
+<script src="i18n.js?v=1.5.0"></script>
 <script>
 "use strict";
 /* ================= CONFIG ================= */
 const SB_URL = "https://oxsmllzxalxriiwgwpna.supabase.co";
 const SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im94c21sbHp4YWx4cmlpd2d3cG5hIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2MjkxMTAsImV4cCI6MjEwMzIwNTExMH0.zvrvQQlcsr7z32GJU_fO_xpysJ15J5frtXCPHkfli6Y";
 const TZ = (Intl.DateTimeFormat().resolvedOptions().timeZone) || "America/Argentina/Buenos_Aires";
-const VERSION = "1.4.0";
+const VERSION = "1.5.0";
 const sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "en-auth" } });
 
 /* ================= LANGUAGE =================
@@ -387,7 +390,7 @@ const DB = {
   cards: LS.get("cards", []), lessons: LS.get("lessons", []), stats: LS.get("stats", []),
   attempts: LS.get("attempts", []), calls: LS.get("calls", []), articles: LS.get("articles", []), outbox: LS.get("outbox", []), syncedAt: LS.get("syncedAt", null)
 };
-const SET = Object.assign({ newPerDay: 10, goal: 20, dir: "en-ru", rate: 0.9, level: "A2", explainRu: false }, LS.get("settings", {}));
+const SET = Object.assign({ newPerDay: 10, goal: 20, dir: "en-ru", rate: 0.9, level: "A2", explainRu: false, pics: true }, LS.get("settings", {}));
 function persist(...keys) { (keys.length ? keys : ["cards", "lessons", "stats", "attempts", "calls", "articles", "outbox", "syncedAt"]).forEach(k => LS.set(k, DB[k])); }
 function saveSettings() { LS.set("settings", SET); }
 
@@ -713,6 +716,7 @@ function lessonProgressText(l) {
 /* ================= REVIEW ================= */
 let SES = null;
 function startSession(navigate) {
+  Object.keys(VIS).forEach(k => { if (VIS[k] === "fail") delete VIS[k]; });
   const due = dueCards(), nw = newCards();
   const q = []; let ni = 0;
   due.forEach((c, i) => { q.push(c.id); if ((i + 1) % 4 === 0 && ni < nw.length) q.push(nw[ni++].id); });
@@ -745,15 +749,22 @@ function renderReview() {
   const pctDone = SES.total ? SES.done / (SES.done + SES.queue.length) : 0;
   const kindChip = c.kind === "fix" ? `<span class="chip pen kind">${c.source === "call" ? tr("Ошибка со звонка") : tr("Ошибка с урока")}</span>` : c.state === 0 ? `<span class="chip kind">${tr("Новое")}</span>` : c.state === 2 ? "" : `<span class="chip grey kind">${tr("Изучается")}</span>`;
   let front, back;
+  const pics = SET.pics && c.kind !== "fix", vis = pics ? c.visual : null, needRu = SES.ru || VIS[c.id] === "fail";
+  if (pics && !vis) loadVisual(c);
+  const ex = c.example ? `<div class="ex">${esc(c.example)}</div>` : "", note = c.note ? `<div class="note">${hl(c.note)}</div>` : "";
+  const picture = vis ? `<div class="vemo" aria-hidden="true">${esc(vis.emoji)}</div><div class="vmean" lang="en">${esc(vis.meaning)}</div>`
+    : needRu ? "" : `<div class="muted" role="status">${tr("Подбираем картинку…")}</div>`;
+  const ruBtn = `<button class="btn" id="ruBtn">${tr("Показать по-русски")}</button>`;
   if (c.kind === "fix") {
     front = `<div class="q">${tr("Как сказать правильно?")}</div><div class="wrong">${esc(c.front)}</div>`;
-    back = `<div class="ans">${hl(c.back)}</div>${c.analysis ? analysisHTML(c.analysis, null, null, unitFromNote(c.note)) : (c.note ? `<div class="note">${hl(c.note)}</div>` : "")}`;
+    back = `<div class="ans">${hl(c.back)}</div>${c.analysis ? analysisHTML(c.analysis, null, null, unitFromNote(c.note)) : note}`;
   } else if (!flip) {
     front = `<div class="term">${esc(c.front)}</div>${c.ipa ? `<div class="ipa">${esc(c.ipa)}</div>` : ""}`;
-    back = `<div class="ans">${esc(c.back)}</div>${c.example ? `<div class="ex">${esc(c.example)}</div>` : ""}${c.note ? `<div class="note">${hl(c.note)}</div>` : ""}`;
+    back = pics ? `${picture}${ex}${needRu ? `<div class="ruans" lang="ru">${esc(c.back)}</div>${note}` : ruBtn}`
+      : `<div class="ans">${esc(c.back)}</div>${ex}${note}`;
   } else {
-    front = `<div class="q">${tr("Как это по-английски?")}</div><div class="term">${esc(c.back)}</div>`;
-    back = `<div class="ans">${esc(c.front)}</div>${c.ipa ? `<div class="ipa">${esc(c.ipa)}</div>` : ""}${c.example ? `<div class="ex">${esc(c.example)}</div>` : ""}${c.note ? `<div class="note">${hl(c.note)}</div>` : ""}`;
+    front = `<div class="q">${tr("Как это по-английски?")}</div>${pics ? `${picture}${needRu ? `<div class="ruans" lang="ru">${esc(c.back)}</div>` : SES.shown ? "" : ruBtn}` : `<div class="term">${esc(c.back)}</div>`}`;
+    back = `<div class="ans">${esc(c.front)}</div>${c.ipa ? `<div class="ipa">${esc(c.ipa)}</div>` : ""}${ex}${pics ? (needRu ? note : ruBtn) : note}`;
   }
   const sayText = c.kind === "fix" ? strip(c.back) : c.front;
   const showSay = SES.shown || (!flip && c.kind !== "fix");
@@ -781,7 +792,20 @@ function renderReview() {
     </div>`;
   setSyncUI();
   const sb_ = $("#say"); if (sb_) sb_.onclick = () => speak(sayText);
+  const rb = $("#ruBtn"); if (rb) rb.onclick = () => { SES.ru = true; renderReview(); };
+  const nx = SET.pics && SES.queue.length > 1 && cardById(SES.queue[1]); if (nx && nx.kind !== "fix" && !nx.visual) loadVisual(nx);
   const show = $("#showBtn"); if (show) show.onclick = () => { SES.shown = true; renderReview(); };
+}
+// Picture and simple meaning for a word card; made once by AI and stored with the card.
+const VIS = {};
+async function loadVisual(c) {
+  if (VIS[c.id]) return;
+  VIS[c.id] = "busy";
+  const d = navigator.onLine ? await readApi({ action: "visual", front: c.front, ru: c.back, example: c.example || "" }) : { error: "network" };
+  const cur = cardById(c.id);
+  if (d.error || !d.emoji || !cur) VIS[c.id] = "fail";
+  else { delete VIS[c.id]; cur.visual = { emoji: d.emoji, meaning: d.meaning }; DB.outbox.push({ t: "card_update", id: c.id, fields: { visual: cur.visual } }); persist("cards", "outbox"); queueSync(3000); }
+  if (VIEW === "review" && SES && SES.queue[0] === c.id && !$("#sheetRoot").children.length) renderReview();
 }
 function rate(r) {
   const c = cardById(SES.queue[0]); if (!c) return;
@@ -794,7 +818,7 @@ function rate(r) {
     fields: { state: c.state, step: c.step, ease: c.ease, interval_days: c.interval_days, due: c.due, reps: c.reps, lapses: c.lapses, last_review: c.last_review },
     review: { card_id: c.id, rating: r, reviewed_at: now.toISOString(), state_before: before.state, interval_before: before.interval, interval_after: c.interval_days, ease_after: c.ease, client_id: id } });
   persist("cards", "outbox");
-  SES.queue.shift(); SES.done++; SES.counts[r]++; SES.shown = false;
+  SES.queue.shift(); SES.done++; SES.counts[r]++; SES.shown = false; SES.ru = false;
   if (new Date(c.due) - now < 20 * MIN) SES.queue.splice(Math.min(SES.queue.length, 3), 0, c.id);
   renderReview(); updateBadge(); queueSync(4000);
 }
@@ -1023,6 +1047,7 @@ function openCardSheet(id) {
     const dup = DB.cards.find(x => x.id !== (c && c.id) && x.kind === kind && x.front.toLowerCase() === front.toLowerCase());
     if (dup) { $("#aimsg").innerHTML = `${tr("Такая карточка уже есть:")} <button class="linkbtn" onclick="openCardSheet('${dup.id}')">${tr("открыть")}</button>`; return; }
     if (c) {
+      if (!isFix && front !== c.front) { fields.visual = null; delete VIS[c.id]; }
       Object.assign(c, fields);
       DB.outbox.push({ t: "card_update", id: c.id, fields });
       toast(tr("Сохранено"));
@@ -1431,7 +1456,7 @@ async function openExplain(word, sentence, el) {
     $("#xan").onclick = () => { $("#xan").disabled = true; $("#xan").textContent = tr("Думаем…"); load(d); };
     $("#xadd").onclick = () => {
       const row = { id: uuid(), source: "reading", kind: d.kind, front: d.front.trim(), back: d.ru.trim() || d.meaning, ipa: d.ipa || null, example: d.example || null,
-        note: `${d.meaning.replace(/[.\s]*$/, "")}. ${d.analogy}`, state: 0, step: 0, ease: 2.5, interval_days: 0, due: new Date().toISOString(),
+        visual: d.emoji ? { emoji: d.emoji, meaning: d.meaning } : null, note: `${d.meaning.replace(/[.\s]*$/, "")}. ${d.analogy}`, state: 0, step: 0, ease: 2.5, interval_days: 0, due: new Date().toISOString(),
         reps: 0, lapses: 0, top: false, suspended: false, tags: [], created_at: new Date().toISOString() };
       DB.cards.push(row); const { created_at, ...send } = row; DB.outbox.push({ t: "card_insert", row: send });
       persist("cards", "outbox"); toast(tr("Добавлено в повторение")); updateBadge(); queueSync(500); paint(d);
@@ -1549,6 +1574,7 @@ function renderSettings() {
         <div class="field"><label class="lbl" for="snp">${tr("Новых карточек в день")}</label><select id="snp">${[5, 10, 15, 20, 30].map(v => opt(v, SET.newPerDay, v)).join("")}</select></div>
         <div class="field"><label class="lbl" for="sg">${tr("Цель на день (повторения и упражнения)")}</label><select id="sg">${[10, 20, 30, 50, 80].map(v => opt(v, SET.goal, v)).join("")}</select></div>
         <div class="field"><label class="lbl" for="sd">${tr("Направление карточек со словами")}</label><select id="sd">${opt("en-ru", SET.dir, tr("Английский → русский"))}${opt("ru-en", SET.dir, tr("Русский → английский"))}${opt("mix", SET.dir, tr("Вперемешку"))}</select></div>
+        <div class="field"><label class="lbl" for="sp">${tr("Что показывать на карточке")}</label><select id="sp">${opt(true, SET.pics, tr("Картинка и простой английский"))}${opt(false, SET.pics, tr("Русский перевод"))}</select></div>
         <div class="field"><label class="lbl" for="sr">${tr("Скорость озвучки")}</label><select id="sr">${[[0.7, tr("Медленно")], [0.9, tr("Чуть медленнее")], [1, tr("Обычно")]].map(([v, n]) => opt(v, SET.rate, n)).join("")}</select></div>
       </div>
       <div class="panel stack">
@@ -1560,7 +1586,7 @@ function renderSettings() {
       <p class="muted mono">${tr("Версия {0} · {1}", VERSION, esc(USER?.email || ""))}</p>
     </div>`;
   const bind = (id, key, num) => $(id).onchange = e => { SET[key] = num ? +e.target.value : e.target.value; saveSettings(); updateBadge(); toast(tr("Сохранено"), 1200); };
-  bind("#snp", "newPerDay", true); bind("#sg", "goal", true); bind("#sd", "dir", false); bind("#sr", "rate", true);
+  bind("#snp", "newPerDay", true); bind("#sg", "goal", true); bind("#sd", "dir", false); bind("#sr", "rate", true); $("#sp").onchange = e => { SET.pics = e.target.value === "true"; saveSettings(); toast(tr("Сохранено"), 1200); };
   $("#lo").onclick = () => {
     $("#loc").innerHTML = pend ? `<div class="fb bad"><div>${tr("Есть неотправленные действия ({0}). Если выйти сейчас, они пропадут.", pend)}</div><div class="row"><button class="btn danger" id="loy">${tr("Все равно выйти")}</button><button class="btn ghost" id="lon">${tr("Отмена")}</button></div></div>`
       : `<div class="fb bad"><div>${tr("Выйти из аккаунта на этом устройстве?")}</div><div class="row"><button class="btn danger" id="loy">${tr("Выйти")}</button><button class="btn ghost" id="lon">${tr("Отмена")}</button></div></div>`;
