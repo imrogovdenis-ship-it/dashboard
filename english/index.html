@@ -300,14 +300,14 @@ a.item.news{text-decoration:none;color:inherit}
 <div id="sheetRoot"></div>
 
 <script src="supabase-2.45.4.js"></script>
-<script src="i18n.js?v=1.5.0"></script>
+<script src="i18n.js?v=1.5.1"></script>
 <script>
 "use strict";
 /* ================= CONFIG ================= */
 const SB_URL = "https://oxsmllzxalxriiwgwpna.supabase.co";
 const SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im94c21sbHp4YWx4cmlpd2d3cG5hIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2MjkxMTAsImV4cCI6MjEwMzIwNTExMH0.zvrvQQlcsr7z32GJU_fO_xpysJ15J5frtXCPHkfli6Y";
 const TZ = (Intl.DateTimeFormat().resolvedOptions().timeZone) || "America/Argentina/Buenos_Aires";
-const VERSION = "1.5.0";
+const VERSION = "1.5.1";
 const sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "en-auth" } });
 
 /* ================= LANGUAGE =================
@@ -587,7 +587,7 @@ function renderAuth(msg = "") {
         <div class="field"><label class="lbl" for="pw">${tr("Пароль")}</label><input type="password" id="pw" autocomplete="current-password"></div>
         <button class="btn primary big" id="go">${tr("Войти")}</button>
         <div class="err" id="err">${esc(msg)}</div>
-        <p class="muted" style="font-size:13px;margin:0">${tr("Вход нужен один раз на устройстве, дальше приложение помнит вас. Если пароль забылся, его можно сбросить через Claude.")}</p>
+        <p class="muted" style="font-size:13px;margin:0">${tr("Вход нужен один раз на каждом устройстве. Пароль забыт? Новый можно задать в настройках приложения там, где вход уже выполнен.")}</p>
       </div>
     </div>`;
   const go = async () => {
@@ -1583,10 +1583,31 @@ function renderSettings() {
         <div class="row"><button class="btn" onclick="sync({force:true})">${tr("Синхронизировать сейчас")}</button><button class="btn danger" id="lo">${tr("Выйти")}</button></div>
         <div id="loc"></div>
       </div>
+      <form class="panel stack" id="pwf">
+        <input type="email" autocomplete="username" value="${esc(USER?.email || "")}" hidden readonly>
+        <div class="field"><label class="lbl" for="pw1">${tr("Новый пароль, не меньше 8 символов")}</label><input class="inp" id="pw1" type="password" autocomplete="new-password" minlength="8"></div>
+        <div class="field"><label class="lbl" for="pw2">${tr("Новый пароль еще раз")}</label><input class="inp" id="pw2" type="password" autocomplete="new-password"></div>
+        <label class="row" style="font-size:14px"><input type="checkbox" id="pws"> ${tr("Показать пароль")}</label>
+        <button class="btn" id="pwb" type="submit">${tr("Сменить пароль")}</button>
+        <div class="err" id="pwe" role="alert"></div>
+      </form>
       <p class="muted mono">${tr("Версия {0} · {1}", VERSION, esc(USER?.email || ""))}</p>
     </div>`;
   const bind = (id, key, num) => $(id).onchange = e => { SET[key] = num ? +e.target.value : e.target.value; saveSettings(); updateBadge(); toast(tr("Сохранено"), 1200); };
   bind("#snp", "newPerDay", true); bind("#sg", "goal", true); bind("#sd", "dir", false); bind("#sr", "rate", true); $("#sp").onchange = e => { SET.pics = e.target.value === "true"; saveSettings(); toast(tr("Сохранено"), 1200); };
+  $("#pws").onchange = e => ["#pw1", "#pw2"].forEach(x => $(x).type = e.target.checked ? "text" : "password");
+  $("#pwf").onsubmit = async e => {
+    e.preventDefault();
+    const a = $("#pw1").value, err = t => { const x = $("#pwe"); if (x) x.textContent = t; };
+    if (a.length < 8) return err(tr("Нужно не меньше 8 символов."));
+    if (a !== $("#pw2").value) return err(tr("Пароли не совпадают."));
+    err(""); $("#pwb").disabled = true;
+    let error; try { ({ error } = await sb.auth.updateUser({ password: a })); } catch (x) { error = x; }
+    if ($("#pwb")) $("#pwb").disabled = false;
+    if (error) return err(error.code === "same_password" ? tr("Это и есть текущий пароль. Он подходит для входа.") : error.code === "weak_password" ? tr("Пароль слишком простой. Придумайте другой.") : tr("Не удалось сменить пароль. Проверьте интернет и попробуйте еще раз."));
+    if ($("#pwf")) $("#pwf").reset(); ["#pw1", "#pw2"].forEach(x => { if ($(x)) $(x).type = "password"; });
+    toast(tr("Пароль изменен. С ним можно войти на другом устройстве."), 5000);
+  };
   $("#lo").onclick = () => {
     $("#loc").innerHTML = pend ? `<div class="fb bad"><div>${tr("Есть неотправленные действия ({0}). Если выйти сейчас, они пропадут.", pend)}</div><div class="row"><button class="btn danger" id="loy">${tr("Все равно выйти")}</button><button class="btn ghost" id="lon">${tr("Отмена")}</button></div></div>`
       : `<div class="fb bad"><div>${tr("Выйти из аккаунта на этом устройстве?")}</div><div class="row"><button class="btn danger" id="loy">${tr("Выйти")}</button><button class="btn ghost" id="lon">${tr("Отмена")}</button></div></div>`;
